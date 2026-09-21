@@ -1011,11 +1011,24 @@ function lerp(x, pts) {
 // catalog (roughly $50 for a cheap modern card to $60k+ for the rarest vintage slabs), and
 // a linear scale either compresses the common range to nothing or clips the whole high end
 // to an identical ceiling. Logging the input keeps differentiation at both ends.
-const tsValue = gp => gp <= 0
-  ? lerp(gp, [[-500,2],[0,15]])
-  : lerp(Math.log1p(gp), [[Math.log1p(0),15],[Math.log1p(50),40],[Math.log1p(200),63],[Math.log1p(1200),83],[Math.log1p(5000),93],[Math.log1p(15000),100]]);
-const tsMom   = m  => lerp(m,  [[-0.30,5],[-0.15,20],[-0.05,40],[0.05,60],[0.10,80],[0.20,100]]);
-const tsEnt   = p  => lerp(p,  [[0,100],[5,100],[15,80],[40,60],[100,40],[250,20],[600,5]]);
+// v5 (2026-09-21): replaces the dollar-profit value factor with one driven by realized
+// % ROI (typicalROI), and recalibrates all three curves' anchors against this catalog's
+// actual price/ROI/momentum distribution instead of round abstract numbers. v4's dollar-
+// based tsValue and this same tsEnt structurally fought each other -- a card needs a HIGH
+// raw price to post big dollar grading profit, but tsEnt scores LOW raw price -- so no
+// real card could ever max both, and the verified max Tome Score across the live 1,400-
+// card catalog was 68.9, with zero cards ever reaching 75+ regardless of true quality.
+// ROI (a %, not a $) has no such structural conflict with entry price.
+// Anchors below are calibrated against this catalog's real percentiles as measured
+// 2026-09-21 (median typicalROI -2.5%, p90 23.6%, p99 29.5%, max 134.5%; median raw
+// price $300, p75 $600, p90 $1,144) rather than invented round numbers -- re-check these
+// periodically (recommend quarterly) as the real distribution drifts, or the same
+// unreachable-ceiling problem will quietly return.
+const tsValueROI = roi => roi == null
+  ? 20
+  : lerp(roi, [[-50,5],[0,20],[12,35],[24,55],[30,68],[50,80],[80,92],[135,100]]);
+const tsMom   = m  => lerp(m,  [[-0.30,5],[-0.15,20],[-0.05,40],[0.05,60],[0.10,80],[0.25,100]]);
+const tsEnt   = p  => lerp(p,  [[0,100],[100,95],[200,80],[300,65],[600,45],[1150,25],[3000,10],[10000,2]]);
 
 function compute(r) {
   // Cracked card sells at full NM raw price, net of the sale rate — see the CRACK_BASIS
@@ -1083,16 +1096,46 @@ function compute(r) {
   const momConfidence = Math.min(1, (r.chgCount30d || 0) / MOM_VOLUME_CONFIDENCE_FLOOR);
   const momScore = r.mom == null ? 50 : 50 + (tsMom(r.mom) - 50) * momConfidence;
   const tomeScore = Math.round((
-    tsValue(gradeProfitTypical) * 0.40 +
+    tsValueROI(typicalROI) * 0.40 +
     momScore * 0.40 +
     tsEnt(r.raw) * 0.20
   ) * 10) / 10;
 
   // Column display follows the selected crack basis (must precede signal logic).
   // crackP7/P8/P9 all always have a value now (real or estimate), so dispCrack is never
-  // null on account of missing p7 data specifically anymore.
+  // null on account of missing p7 data specifically anymore. This stays purely a display
+  // convenience driven by the Crack vs. toggle -- it is NOT what gates the "Crack & Flip"
+  // signal or the crack-count stats anymore (see crackEval below).
   const dispCrack = CRACK_BASIS==='9' ? crackP9 : CRACK_BASIS==='7' ? crackP7 : crackP8;
   const dispFrom  = CRACK_BASIS==='9' ? '9' : CRACK_BASIS==='7' ? '7' : '8';
+
+  // Real-data-only crack evaluation (2026-09-21). The era-calibrated estimate multipliers
+  // (see EST above) always set every graded tier ABOVE raw price (modern 0.95x-1.7x-5.5x,
+  // vintage 1.10x-2.1x-7.0x) -- normal grading economics, but it means an estimate-only
+  // card can mathematically never show a positive crack profit on ANY basis, regardless of
+  // the real market. Defaulting the signal to a fixed PSA 8 basis compounded this: checked
+  // against live JustTCG data across the whole catalog, PSA 8 and PSA 9 showed zero real
+  // crack opportunities out of 21 and 24 live-priced cards respectively, while PSA 7 -- a
+  // mediocre grade that often sells AT OR BELOW raw, since locking in a so-so grade forever
+  // is worse than staying raw and keeping the option to grade higher -- showed 10 real
+  // opportunities out of just 20 live-priced cards (a 50% hit rate). A fixed-basis, estimate-
+  // inclusive check was structurally guaranteed to report ~0 cracks catalog-wide no matter
+  // what the real market was doing.
+  // crackEligible/crackEval below check every PSA tier this specific card has REAL (live)
+  // pricing for, and take the best (highest) real profit found -- never falls back to an
+  // estimate. crackEligible=false means "no live grading data at all for this card," which
+  // is a distinct, honest state from "checked and it's not profitable," and should read as
+  // such in the UI rather than silently defaulting to a guaranteed-negative number.
+  const liveCrackTiers = [];
+  if (r.p7Live) liveCrackTiers.push({ tier: '7', profit: crackP7 });
+  if (r.p8Live) liveCrackTiers.push({ tier: '8', profit: crackP8 });
+  if (r.p9Live) liveCrackTiers.push({ tier: '9', profit: crackP9 });
+  const crackEligible = liveCrackTiers.length > 0;
+  const bestLiveCrack = crackEligible
+    ? liveCrackTiers.reduce((best, t) => t.profit > best.profit ? t : best)
+    : null;
+  const crackEval = bestLiveCrack ? bestLiveCrack.profit : null;
+  const crackEvalTier = bestLiveCrack ? bestLiveCrack.tier : null;
 
   // Signal chain (fixed). The old chain gated "Grade Raw" on gradeProfit > 0 using the PSA 10
   // ceiling — which is positive for essentially every card in the catalog (every era estimate
@@ -1102,8 +1145,10 @@ function compute(r) {
   // floor (GRADE_ROI_THRESHOLD) so "Grade Raw" means "clears a real, chosen bar" rather than
   // "isn't negative." Cards that don't clear it fall through to be evaluated by Tome Score
   // instead, which is what makes the score-based tiers below reachable again.
+  // "Crack & Flip" now gates on crackEval (real live data only), not dispCrack (which can be
+  // an era estimate) -- see the crackEval comment above for why that distinction matters.
   let signal = 'Skip';
-  if (dispCrack > 0) signal = 'Crack & Flip';
+  if (crackEval != null && crackEval > 0) signal = 'Crack & Flip';
   else if (typicalROI != null && typicalROI >= GRADE_ROI_THRESHOLD) signal = 'Grade Raw';
   else if (tomeScore >= 75) signal = 'Strong Score';
   else if (tomeScore >= 55) signal = 'Watch';
@@ -1123,6 +1168,7 @@ function compute(r) {
   else if (!hasLiveGrade && !hasVolume) confidence = 'Thin';
 
   return {...r, crackP7, crackP8, crackP9, dispCrack, dispFrom,
+          crackEligible, crackEval, crackEvalTier,
           gradeProfitFloor, gradeProfitTypical, gradeProfit, gradeROI, typicalROI,
           feeUsed, feeTierName: appliedFeeTier ? appliedFeeTier.name : null,
           mult:parseFloat(mult.toFixed(1)), tomeScore, signal, confidence};
@@ -1396,7 +1442,7 @@ const SIG = {
 function updateChipCounts() {
   const base = DATA.filter(c => c.raw >= minPrice && (maxPrice == null || c.raw <= maxPrice));
   document.getElementById('cHolds').textContent  = base.filter(c=>c.tomeScore>=75).length;
-  document.getElementById('cCracks').textContent = base.filter(c=>c.dispCrack>0).length;
+  document.getElementById('cCracks').textContent = base.filter(c=>c.crackEval!=null && c.crackEval>0).length;
   document.getElementById('cGrades').textContent = base.filter(c=>c.signal==='Grade Raw').length;
   document.getElementById('cMovers').textContent = base.filter(c=>c.mom!=null && Math.abs(c.mom)>=0.20).length;
   document.getElementById('cWatch').textContent = WATCHLIST.size;
@@ -1404,15 +1450,15 @@ function updateChipCounts() {
 
 function updateStats(rows) {
   document.getElementById('sTot').textContent = rows.length;
-  const cracks = rows.filter(c=>c.dispCrack>0);
+  const cracks = rows.filter(c=>c.crackEval!=null && c.crackEval>0);
   const grades = rows.filter(c=>c.signal==='Grade Raw');
   const holds = rows.filter(c=>c.tomeScore>=75);
   document.getElementById('sCrack').textContent = cracks.length;
   document.getElementById('sGrade').textContent = grades.length;
   document.getElementById('sHold').textContent = holds.length;
-  const bc = cracks.slice().sort((a,b)=>b.dispCrack-a.dispCrack)[0];
+  const bc = cracks.slice().sort((a,b)=>b.crackEval-a.crackEval)[0];
   const bg = rows.slice().sort((a,b)=>(b.gradeROI??-Infinity)-(a.gradeROI??-Infinity))[0];
-  document.getElementById('sBC').textContent = bc?f$(bc.dispCrack):'—';
+  document.getElementById('sBC').textContent = bc?f$(bc.crackEval):'—';
   document.getElementById('sBCN').textContent = bc?bc.name:'';
   document.getElementById('sBG').textContent = (bg&&bg.gradeROI!=null)?'+'+bg.gradeROI+'%':'—';
   document.getElementById('sBGN').textContent = bg?bg.name:'';
