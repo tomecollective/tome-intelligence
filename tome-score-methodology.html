@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Tome Score Methodology &amp; Coverage FAQ — Tome Collective</title>
-<meta name="description" content="How Tome Vault: TCG Arbitrage computes the Tome Score, Grade Profit, Crack Profit, and PSA estimates, and what the dashboard does and does not cover."/>
+<title>Raw &amp; Graded: how it works — Tome Collective</title>
+<meta name="description" content="Where Tome Vault: Raw &amp; Graded gets its raw and PSA prices, how the PSA estimates work, how fresh each number is, and how accurate the estimates have been."/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"/>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
@@ -39,124 +39,102 @@ a{color:var(--green);}
 </style>
 </head>
 <body>
-<header class="hdr"><a href="index.html"><div class="dot"></div><span>Tome Collective</span></a></header>
+<div class="hdr"><a href="https://tomecollective.com"><span class="dot"></span><span>Tome Collective</span></a></div>
 <div class="wrap">
-<h1>Tome Score Methodology &amp; Coverage FAQ</h1>
-<div class="sub">How Tome Vault: TCG Arbitrage turns raw and graded prices into the Tome Score, Grade Profit, Crack Profit, and a signal, and what the dashboard does not cover. Last revised September 9, 2026.</div>
+<h1>Raw &amp; Graded: how it works</h1>
+<p class="sub">Where the prices in Tome Vault: Raw &amp; Graded come from, how the PSA estimates work, how fresh each number is, and how accurate the estimates have been. Last revised December 10, 2026.</p>
 
-<div class="toc">
-<a href="#prices">Where prices come from</a><a href="#psa">PSA 7, 8, 9, and 10</a><a href="#costs">Sale rate and fees</a><a href="#grade">Grade Profit</a><a href="#crack">Crack Profit</a><a href="#score">The Tome Score</a><a href="#signal">Signals</a><a href="#confidence">Confidence</a><a href="#faq">Coverage FAQ</a><a href="#track">Track record</a>
-</div>
+<div class="toc"><a href="#what">What it shows</a><a href="#sources">Sources</a><a href="#psa">PSA 7 to 10</a><a href="#fresh">Freshness</a><a href="#views">The views</a><a href="#terms">Columns</a><a href="#quality">Data quality</a><a href="#mycards">My Cards</a><a href="#faq">Coverage FAQ</a><a href="#changes">Changelog</a></div>
 
-<p>Every number on the dashboard is either an observed market price, a fee schedule you can look up, or a formula on this page. Nothing is hand-adjusted per card. Where the dashboard has to estimate rather than observe, it says so with a "~" in front of the figure.</p>
+<p>Every number on the page is either an observed market price, PSA's published fee table, or one of the estimates on this page. Nothing is adjusted by hand for a single card. Where the page has to estimate instead of observe, it puts a "~" in front of the figure.</p>
 
-<h2 id="prices">Where the prices come from</h2>
-<p>Raw prices are Near Mint market prices from JustTCG for Pokemon, Disney Lorcana, and One Piece (English). The dashboard loads roughly the 2,900 highest-relevance cards at or above $10: for each game it pulls half of its budget cheapest-first and half priciest-first, because crack economics favor the low end of the $10+ range while grading upside favors the high end. Raw prices are refreshed from JustTCG through a six-hour edge cache, so a raw price is never more than about six hours old when you load the page.</p>
-<p>Alongside the price, each card carries a 30-day price change and a 30-day count of recorded price-change events, which the dashboard uses as a rough volume proxy. Cards whose only recent data point looks like a stale listing are excluded from scoring rather than scored on bad data.</p>
+<h2 id="what">What it shows, and what it doesn't</h2>
+<p>Raw &amp; Graded is a price reference. For each tracked card it shows the raw Near Mint price, PSA 7, 8 and 9 prices, a PSA 10 estimate, when the raw price last changed, and how actively the card trades.</p>
+<p>It does not compute profit, rank cards by expected gain, or label cards to buy, sell, grade or crack. Listed prices are not sale prices, and what a specific copy is worth depends on its real condition.</p>
 
-<h2 id="psa">PSA 7, 8, 9, and 10</h2>
-<p>PSA 7, 8, and 9 values are real JustTCG graded-market prices whenever JustTCG has a listing for that card at that grade. Because the graded catalog is large and the API is rate-limited, the graded snapshot is rebuilt on a rotation: one third of the catalog is re-checked each day at 9:00 AM Central, so any individual card's graded prices are at most three days old. When no graded listing exists, the dashboard falls back to an era-calibrated estimate and marks it with "~".</p>
-<p>PSA 10 is always a model estimate. There is no live PSA 10 feed in the dashboard yet, so every PSA 10 figure is the raw price times an era multiplier. Treat it as a ceiling, not a quote.</p>
-<table>
-<tr><th>Era</th><th>PSA 7</th><th>PSA 8</th><th>PSA 9</th><th>PSA 10</th></tr>
-<tr><td>Vintage (pre-XY)</td><td class="num">1.10× raw</td><td class="num">1.25× raw</td><td class="num">2.1× raw</td><td class="num">7.0× raw</td></tr>
-<tr><td>Modern (XY forward, Lorcana, One Piece)</td><td class="num">0.95× raw</td><td class="num">1.05× raw</td><td class="num">1.7× raw</td><td class="num">5.5× raw</td></tr>
-</table>
-<p class="small">Fallback multipliers, used only when live graded data is missing for that grade. Era boundaries follow the <a href="era-methodology.html">era methodology</a>. If live PSA 7, 8, and 9 prices arrive out of order (a PSA 8 above a PSA 9, which thin markets sometimes produce), the dashboard discards the live set for that card and uses the estimate instead.</p>
+<h2 id="sources">Where the prices come from</h2>
+<p><strong>Raw prices</strong> are the TCGplayer Near Mint market price for each card, delivered through JustTCG, for Pokémon (English), Disney Lorcana (English) and One Piece Card Game (English). Each card also carries JustTCG's 30-day price change, its count of price changes in the last 30 days, the last 7 daily prices, and its 90-day low, high and average.</p>
+<p>The page loads cards priced $10 and up, about 2,000 Pokémon, 400 Lorcana and 500 One Piece cards. For each game, half of the budget is filled cheapest-first and half priciest-first, so both ends of the price range are covered.</p>
+<p><strong>Graded prices</strong> come from JustTCG's PSA listings, gathered once a day by our own server and shared by every reader, so opening the page never triggers new lookups.</p>
 
-<h2 id="costs">Sale rate and grading fees</h2>
-<p>Every profit figure is net of a sale rate, which is the share of the sale price you keep after marketplace fees and shipping. The default is 80%; the toggle at the top of the dashboard lets you change it, and every column recalculates.</p>
-<p>Grading fees use PSA's published single-card service tiers as of August 2026. PSA requires the tier to match the card's declared value, so the dashboard picks the cheapest tier whose value cap covers the card's PSA 10 estimate, which is the conservative choice for insurance purposes.</p>
-<table>
-<tr><th>PSA tier</th><th>Fee</th><th>Declared value up to</th></tr>
-<tr><td>Regular</td><td class="num">$80</td><td class="num">$1,500</td></tr>
-<tr><td>Express</td><td class="num">$150</td><td class="num">$2,500</td></tr>
-<tr><td>Super Express</td><td class="num">$350</td><td class="num">$5,000</td></tr>
-<tr><td>Walk-Through</td><td class="num">$600</td><td class="num">$10,000</td></tr>
-<tr><td>Premium 1</td><td class="num">$1,000</td><td class="num">$25,000</td></tr>
-<tr><td>Premium 2</td><td class="num">$2,000</td><td class="num">$50,000</td></tr>
-<tr><td>Premium 3</td><td class="num">$3,000</td><td class="num">$100,000</td></tr>
-<tr><td>Premium 5</td><td class="num">$5,000</td><td class="num">$250,000</td></tr>
-<tr><td>Premium 10</td><td class="num">$10,000</td><td class="num">above $250,000</td></tr>
-</table>
-<p class="small">PSA's Value tier is paused as of this writing and bulk submissions require 50 cards, so neither is modeled. PSA revises pricing periodically; this table is re-verified when it does.</p>
+<h2 id="psa">PSA 7, 8, 9 and 10</h2>
+<p>PSA 7, 8 and 9 are JustTCG graded prices whenever JustTCG has a listing for that card at that grade. A third of the catalog is re-checked each morning, so every card is checked about every 3 days. Hover any PSA cell to see when that card was last checked and whether the figure is live or estimated.</p>
+<p>Where there is no listing, the page shows an era-based estimate: the raw price times the multiplier below, marked "~". PSA 10 is always an estimate, because there is no live PSA 10 source yet.</p>
+<table><tr><th>Era</th><th>PSA 7</th><th>PSA 8</th><th>PSA 9</th><th>PSA 10</th></tr>
+<tr><td>Vintage (before XY)</td><td class="num">1.10× raw</td><td class="num">1.25× raw</td><td class="num">2.1× raw</td><td class="num">7.0× raw</td></tr>
+<tr><td>Modern (XY on, all Lorcana and One Piece)</td><td class="num">0.95× raw</td><td class="num">1.05× raw</td><td class="num">1.7× raw</td><td class="num">5.5× raw</td></tr></table>
+<p>If live PSA prices for a card arrive out of order (for example a PSA 8 above a PSA 9, which thin markets sometimes produce), the page sets them aside, shows the estimates for that card, and says so in the card's detail. Era boundaries follow the <a href="era-methodology.html">era methodology</a>.</p>
 
-<h2 id="grade">Grade Profit and Max Grade ROI</h2>
-<p>Grade Profit is what you would net by buying the raw card, grading it, and selling the slab. The dashboard shows a range because the grade you get back is the whole bet.</p>
-<div class="formula">Grade Profit (grade) = PSA price at that grade × sale rate − raw price − PSA fee</div>
-<table>
-<tr><th>Figure</th><th>Grade assumed</th><th>Read it as</th></tr>
-<tr><td>Floor</td><td>PSA 8</td><td>The outcome if the card comes back a mediocre grade.</td></tr>
-<tr><td>Typical</td><td>PSA 9</td><td>The realistic outcome for a clean raw card. This is the figure the Tome Score and the Grade Raw signal use.</td></tr>
-<tr><td>Ceiling</td><td>PSA 10</td><td>Best case. Most raw cards do not come back a 10.</td></tr>
-</table>
-<div class="formula">Max Grade ROI = Grade Profit (PSA 10) ÷ raw price × 100</div>
-<p>Max Grade ROI is deliberately labeled "Max": it is the PSA 10 ceiling expressed as a percentage, useful for ranking, not for expecting. The card detail panel shows the PSA 8 and PSA 9 outcomes next to it.</p>
+<h2 id="fresh">How fresh each number is</h2>
+<table><tr><th>Shown as</th><th>What it means</th></tr>
+<tr><td>Prices as of</td><td>The newest raw price update JustTCG sent for that game. Raw prices are refreshed at least every 6 hours.</td></tr>
+<tr><td>Last price change</td><td>When the raw price last moved. A change in the last 7 days is dated to the day from the daily prices. An older change shows as "1 to 4 weeks ago". A card with no change in 30 days says "over 30 days ago".</td></tr>
+<tr><td>Repriced in 30 days</td><td>The share of cards whose raw price changed at least once in the last 30 days. A card that hasn't been repriced may be listed at a stale price.</td></tr>
+<tr><td>PSA checked</td><td>The date of the latest graded-price run. Each card is re-checked about every 3 days; a PSA cell older than 4 days is marked in red with its age.</td></tr></table>
 
-<h2 id="crack">Crack Profit</h2>
-<p>Crack Profit answers a different question: is a graded slab selling for less than the raw card inside it? If so, buying the slab, cracking it, and reselling the card raw nets the difference.</p>
-<div class="formula">Crack Profit (grade) = raw price × sale rate − PSA slab price at that grade</div>
-<p>The "Crack vs." toggle picks which slab the column benchmarks: PSA 8 by default, or PSA 7 or PSA 9. The dashboard computes all three; the toggle only changes which one is displayed and sorted. Cracking assumes the card resells at full Near Mint raw pricing, which is a judgment you should make with the card in hand, since a slab does not guarantee the card is NM by raw-market standards. Cracking is irreversible.</p>
+<h2 id="views">The views</h2>
+<p>Each view answers one question. None of them ranks cards by how much they gained.</p>
+<table><tr><th>View</th><th>Question</th><th>What's in it</th></tr>
+<tr><td>Today's prices</td><td>What does a card cost today?</td><td>Every tracked card, highest raw price first.</td></tr>
+<tr><td>Raw vs graded</td><td>How do graded copies compare with raw?</td><td>Cards with a live PSA 9 price, highest raw price first.</td></tr>
+<tr><td>Actively trading</td><td>Which cards are actually trading?</td><td>Cards with 4 or more raw price changes in 30 days, most changes first.</td></tr>
+<tr><td>Where prices moved</td><td>Where did prices move in the last 30 days?</td><td>How many cards rose more than 2%, held within 2% or fell more than 2%, by game, by raw price range and by set, with the median change. Sets are listed by how many cards were measured. Cards with no price change in 30 days are left out. The table below sorts by the size of the move in either direction.</td></tr>
+<tr><td>My Cards</td><td>What changed on my cards?</td><td>Cards you starred.</td></tr></table>
 
-<h2 id="score">The Tome Score</h2>
-<p>The Tome Score is a 0 to 100 ranking of how interesting a card is to a grade-and-flip or crack-and-flip buyer right now. It is not a prediction of price and not a rating of the card. It blends three factors, each scored 0 to 100 on a fixed curve, then weighted:</p>
-<div class="formula">Tome Score = 0.40 × Value + 0.40 × Momentum + 0.20 × Entry</div>
-<h3>Value (40%)</h3>
-<p>Dollar upside from grading, using the PSA 9 "typical" Grade Profit. The curve is log-spaced above zero because grading upside in this catalog spans from about $50 to over $60,000, and a linear scale would flatten one end or the other. Negative upside scores between 2 and 15; $50 of upside scores about 40; $200 about 63; $1,200 about 83; $5,000 about 93; $15,000 or more scores 100.</p>
-<h3>Momentum (40%)</h3>
-<p>The 30-day raw price change, scored from 5 (down 30% or more) through 50 (flat) to 100 (up 20% or more). Momentum is trusted only in proportion to the 30-day volume behind it: full weight at four or more recorded price-change events, scaling down linearly toward a neutral 50 at zero events. A card with no 30-day change data is scored a neutral 50, never rewarded or penalized for being unknown.</p>
-<h3>Entry (20%)</h3>
-<p>Cheaper cards score higher because a smaller stake is easier to deploy and easier to exit: $15 raw scores about 80, $40 about 60, $100 about 40, $250 about 20, $600 or more scores 5.</p>
-<div class="note"><strong>What the score is not.</strong> The weights and curves are fixed and published here; they are not tuned per card, per set, or per game, and they do not use PSA population data. A high score means the math is attractive on the inputs above. It does not know whether the card is clean, centered, or a reprint candidate. Those judgments are yours.</div>
+<h2 id="terms">Columns</h2>
+<table><tr><th>Column</th><th>Definition</th></tr>
+<tr><td>Raw NM</td><td>TCGplayer Near Mint market price, via JustTCG.</td></tr>
+<tr><td>Slab premium</td><td>The live PSA 9 price divided by the raw price. 2.0× means a PSA 9 copy is listed at twice the raw card. Shown only when there is a live PSA 9 price.</td></tr>
+<tr><td>PSA tier</td><td>The PSA service level a card at this value falls under, using its PSA 10 estimate as the declared value. For reference only.</td></tr>
+<tr><td>Activity</td><td>Active is 4 or more raw price changes in 30 days, Quiet is 1 to 3, No change is none.</td></tr>
+<tr><td>Data confidence</td><td>The dot after the card name. Green (High): a live PSA 9 price and 4 or more price changes in 30 days. Gold (Some): one of the two. Grey (Thin): neither, so the graded figures are estimates and the raw price may be stale.</td></tr></table>
+<p>PSA single-card service levels as of August 2026:</p>
+<table><tr><th>PSA tier</th><th>Fee</th><th>Declared value</th></tr>
+<tr><td>Regular</td><td class="num">$80</td><td class="num">up to $1,500</td></tr>
+<tr><td>Express</td><td class="num">$150</td><td class="num">up to $2,500</td></tr>
+<tr><td>Super Express</td><td class="num">$350</td><td class="num">up to $5,000</td></tr>
+<tr><td>Walk-Through</td><td class="num">$600</td><td class="num">up to $10,000</td></tr>
+<tr><td>Premium 1</td><td class="num">$1,000</td><td class="num">up to $25,000</td></tr>
+<tr><td>Premium 2</td><td class="num">$2,000</td><td class="num">up to $50,000</td></tr>
+<tr><td>Premium 3</td><td class="num">$3,000</td><td class="num">up to $100,000</td></tr>
+<tr><td>Premium 5</td><td class="num">$5,000</td><td class="num">up to $250,000</td></tr>
+<tr><td>Premium 10</td><td class="num">$10,000</td><td class="num">above $250,000</td></tr></table>
+<p class="small">PSA revises pricing from time to time; this table is re-checked when it does.</p>
 
-<h2 id="signal">Signals</h2>
-<p>The signal column is a plain-language label derived from the numbers above, applied in this order; the first rule that matches wins.</p>
-<table>
-<tr><th>Signal</th><th>Rule</th></tr>
-<tr><td>Crack &amp; Flip</td><td>Crack Profit on the selected basis is above $0.</td></tr>
-<tr><td>Grade Raw</td><td>Typical (PSA 9) ROI is 35% or higher.</td></tr>
-<tr><td>Strong Score</td><td>Tome Score is 75 or higher.</td></tr>
-<tr><td>Watch</td><td>Tome Score is 55 or higher.</td></tr>
-<tr><td>Skip</td><td>None of the above.</td></tr>
-</table>
+<h2 id="quality">Data-quality record</h2>
+<p>Instead of a track record of picks, the page reports how good its own data is, on today's cards, every time it loads. Two measures appear at the top of the dashboard:</p>
+<table><tr><th>Measure</th><th>How it's calculated</th></tr>
+<tr><td>PSA estimate accuracy</td><td>Among cards with a live PSA 9 price, the share where our era-based PSA 9 estimate is within 15% of the live price. It tells you how far to trust the "~" figures on cards without a live price.</td></tr>
+<tr><td>Repriced in 30 days</td><td>The share of tracked cards whose raw price changed at least once in the last 30 days, shown per game and for the cards in view.</td></tr></table>
+<p>If accuracy drops, the estimate multipliers above are recalibrated and the change is logged below.</p>
 
-<h2 id="confidence">Confidence</h2>
-<p>The confidence badge says how much observed data sits behind a card's row, independent of how good the numbers look.</p>
-<table>
-<tr><th>Badge</th><th>Meaning</th></tr>
-<tr><td>High</td><td>Live PSA 9 price from JustTCG and at least four recorded price-change events in the last 30 days.</td></tr>
-<tr><td>Some</td><td>One of the two: either a live PSA 9 price or enough 30-day volume, not both.</td></tr>
-<tr><td>Thin</td><td>Neither. Graded values are estimates and momentum is running on little or no recent activity. Verify before acting.</td></tr>
-</table>
+<h2 id="mycards">My Cards, price watch and the Set Tracker</h2>
+<p>Star a card to add it to My Cards. When you open the dashboard from the Dashboards page on read.tomecollective.com, My Cards is saved against your subscription and follows you to any device; otherwise it stays in this browser.</p>
+<p><strong>Price watch:</strong> for each card in My Cards you can choose how large a raw price move (10%, 20% or 30%, or off) gets called out the next time you visit. The note also says when a live PSA 9 price appears for a card. It reports what changed; it does not suggest acting on it.</p>
+<p><strong>Set Tracker:</strong> every card's detail links to its set's checklist in the free <a href="https://tomecollective.github.io/tome-collective-dashboards/dashboards/set-value/">Set Tracker</a>. In My Cards, one button adds the cards you've ticked as owned in the Set Tracker (in the same browser) that Raw &amp; Graded tracks. Cards under $10 aren't tracked here, so they're counted and skipped.</p>
 
-<h2 id="faq">Coverage FAQ</h2>
+<h2 id="faq" class="faq">Coverage FAQ</h2>
 <div class="faq">
 <h3>Why is a card I expected not in the table?</h3>
-<p>Four reasons cover nearly every case. The card's Near Mint raw price is under $10, which is the catalog floor. The card falls outside the per-game budget (about 2,000 Pokemon, 400 Lorcana, and 500 One Piece cards per load), which happens mostly in the middle of the price range, since each game is fetched cheapest-first and priciest-first. JustTCG has no Near Mint listing for it. Or the card's most recent data looked like a stale listing and was excluded from scoring. Try the search box first; if you believe a card is missing in error, use Report an issue in the header.</p>
-<h3>Why does the Min $ filter default to $25 when the catalog starts at $10?</h3>
-<p>Below about $25, grading fees eat almost any upside and crack profits are small in dollar terms. The filter is a default, not a limit; set it to 10 to see everything the dashboard loaded.</p>
+<p>Usually its Near Mint raw price is under $10, or it falls outside the per-game budget (about 2,000 Pokémon, 400 Lorcana and 500 One Piece cards per load). Sealed product and non-English printings aren't included.</p>
 <h3>Why do some PSA columns show "~"?</h3>
-<p>"~" means JustTCG had no graded listing for that card at that grade, so the figure is the era-calibrated estimate from the table above. PSA 10 always shows an estimate.</p>
-<h3>How fresh is what I am looking at?</h3>
-<p>Raw prices and 30-day changes: within six hours. PSA 7, 8, and 9 prices: within three days, because a third of the catalog is re-checked each morning. Hover any PSA cell to see exactly when that card was last checked and whether the figure is live or an estimate; the card panel repeats it in a sentence. A small red day-count appears next to a live price only if it is older than the three-day rotation, which means a morning run was missed. PSA 10: an estimate, never live.</p>
-<h3>Why is 30d Chg blank or Volume zero on a card?</h3>
-<p>JustTCG recorded no price-change events for that card in the last 30 days. The card is scored with neutral momentum and its confidence badge drops accordingly. Zero volume usually means thin liquidity, which matters more than any score.</p>
-<h3>Which games and languages are covered?</h3>
-<p>Pokemon (US English), Disney Lorcana (English), and One Piece Card Game (English). Japanese and other-language printings are not included. Sealed product is not included.</p>
+<p>JustTCG had no graded listing for that card at that grade, so the figure is the era-based estimate above. PSA 10 always shows an estimate.</p>
+<h3>Why is the 30-day change blank or the activity "No change"?</h3>
+<p>JustTCG recorded no price change for that card in the last 30 days. That usually means it trades thinly, and its listed price may be out of date.</p>
 <h3>Which grader?</h3>
-<p>PSA only. CGC, BGS, and TAG slabs trade at different levels and are not modeled.</p>
-<h3>Are Vintage and Modern the same as on the Chase Index?</h3>
-<p>Yes. Modern is XY forward; Vintage is anything before XY. Lorcana and One Piece are entirely Modern. The full boundary list is on the <a href="era-methodology.html">era methodology</a> page.</p>
-<h3>Where do My Cards live?</h3>
-<p>When you open the dashboard from the Dashboards page on read.tomecollective.com, your starred cards are saved against your subscription and follow you to any device you open it from. They are stored as card identifiers only, tied to your subscription id, never to your email. Without that link, My Cards stays in this browser only.</p>
+<p>PSA only. CGC, BGS and TAG slabs trade at different levels and aren't shown.</p>
+<h3>Can I link to a card?</h3>
+<p>Yes. Use "Copy link" in a card's detail. The link opens that card for Vault members; anyone else sees the free preview.</p>
 </div>
 
-<h2 id="track">Track record</h2>
-<p>Since September 6, 2026 the dashboard has logged every card scoring 55 or higher each morning, with its score, confidence, and raw price at the time. Once thirty days have accumulated, a "score versus what happened" panel will show how cards at each score band actually moved, and this page will be updated with the results, good or bad.</p>
+<h2 id="changes">Changelog</h2>
+<table><tr><th>Date</th><th>Change</th></tr>
+<tr><td>Dec 10, 2026</td><td>Renamed from TCG Arbitrage to Raw &amp; Graded. Removed the Tome Score, Crack Profit, Grade Profit, Max Grade ROI, the five signals, the sale-rate slider and the eBay, TCGplayer and buylist rate notes. Added question-led views, a "Last price change" column, activity labels, per-game freshness and coverage lines, the slab premium, card search and shareable card links, Set Tracker links and import, price watch on My Cards, a free preview, and the data-quality record that replaces the planned track record. Source note corrected to the TCGplayer Near Mint market price via JustTCG.</td></tr>
+<tr><td>Sep 9, 2026</td><td>Previous revision of this page (Tome Score methodology).</td></tr>
+<tr><td>Aug 2026</td><td>PSA fee table updated to PSA's single-card service levels.</td></tr></table>
 
-<div class="note">Informational only, not investment or financial advice. Prices are observed market data or published estimates; grading outcomes depend on the physical card. Verify every price before acting. TCGPlayer links on the dashboard are affiliate links; Tome Collective may earn a commission at no additional cost to you.</div>
-
-<a class="back" href="index.html">← Back to TCG Arbitrage</a>
+<div class="note">Informational only. Raw &amp; Graded is a price reference, not investment or financial advice and not a recommendation to buy, sell, grade or crack any card. Listed prices are not sale prices; a card's real condition decides what it's worth. TCGplayer links on the dashboard are affiliate links, so Tome Collective may earn a commission at no extra cost to you.</div>
+<a class="back" href="./">← Back to Raw &amp; Graded</a>
 </div>
 </body>
 </html>

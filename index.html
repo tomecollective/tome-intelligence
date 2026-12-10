@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>Tome Vault: TCG Arbitrage — Tome Collective</title><link rel="icon" type="image/svg+xml" href="favicon.svg">
+<title>Tome Vault: Raw &amp; Graded — Tome Collective</title>
+<meta name="description" content="Raw Near Mint prices next to PSA 7, 8 and 9 prices for Pokémon, Lorcana and One Piece cards, with when each price last changed."/><link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
@@ -197,22 +198,6 @@ td{padding:9px 10px;vertical-align:middle;}
 .gp{background:#fff3e0;color:#8b4000;}.gl{background:#e8f0fe;color:#1a3680;}.go{background:#fce7f3;color:#831843;}
 @media(prefers-color-scheme:dark){.gp{background:#3d2000;color:#ffb566;}.gl{background:#0d1f40;color:#7ab8f5;}.go{background:#3b0020;color:#f9a8d4;}}
 .era-tag{display:inline-block;font-size:9px;font-weight:600;padding:2px 6px;border-radius:3px;background:var(--surface3);color:var(--text-3);text-transform:uppercase;letter-spacing:0.3px;}
-.sig{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:600;padding:3px 8px;border-radius:4px;border:1px solid;white-space:nowrap;}
-.s-crack{background:var(--crack-bg);color:var(--crack-fg);border-color:var(--crack-bd);}
-.s-grade{background:var(--grade-bg);color:var(--grade-fg);border-color:var(--grade-bd);}
-.s-hold{background:var(--hold-bg);color:var(--hold-fg);border-color:var(--hold-bd);}
-.s-accum{background:var(--accum-bg);color:var(--accum-fg);border-color:var(--accum-bd);}
-.s-skip{background:var(--skip-bg);color:var(--skip-fg);border-color:var(--skip-bd);}
-.ts-wrap{display:inline-flex;align-items:center;gap:5px;}
-.conf-dot{display:inline-block;width:6px;height:6px;border-radius:50%;flex-shrink:0;cursor:help;}
-.conf-High{background:var(--up);}
-.conf-Some{background:#d4a72c;}
-.conf-Thin{background:var(--text-3);}
-.ts-pill{display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;width:38px;height:23px;border-radius:5px;font-family:var(--mono);}
-.ts-e{background:var(--ts-e-bg);color:var(--ts-e-fg);}
-.ts-s{background:var(--ts-s-bg);color:var(--ts-s-fg);}
-.ts-w{background:var(--ts-w-bg);color:var(--ts-w-fg);}
-.ts-x{background:var(--ts-x-bg);color:var(--ts-x-fg);}
 .pc{display:flex;flex-direction:column;gap:1px;}
 .pa{font-family:var(--mono);font-size:12px;font-weight:600;}
 .pl{font-size:9px;color:var(--text-3);}
@@ -231,73 +216,6 @@ td{padding:9px 10px;vertical-align:middle;}
 .footer{text-align:center;font-size:11px;color:var(--text-3);padding:2rem 0 1rem;border-top:0.5px solid var(--border);margin-top:1.5rem;}
 .footer a{color:var(--green);text-decoration:none;}
 .disclaimer{font-size:10px;color:var(--text-3);max-width:660px;margin:0.5rem auto 0;line-height:1.6;}
-
-/* Mobile / narrow-tablet — collapses the 21-column desktop table down to the columns that
-   actually matter for a quick scan (rank, star, card, score, signal, raw price, momentum);
-   everything else stays one tap away in the existing detail drawer rather than requiring
-   horizontal scroll. Desktop is untouched — this only activates under 900px. Threshold picked
-   to cover both "mobile wide" screens (large phones, phones in landscape, small tablets) and
-   narrower phones, with a second, tighter pass below 480px for the smallest screens. */
-@media(max-width:900px){
-  .tbl-scroll table{min-width:0;}
-  /* nth-child indices match the thead order exactly: 1 #, 2 star, 3 Card, 4 Set, 5 Card #,
-     6 Game, 7 Era, 8 Tome Score, 9 Signal, 10 Raw NM, 11-14 PSA 7/8/9/10, 15 Crack Profit,
-     16 Grade Profit, 17 Max Grade ROI, 18 30d Chg, 19 Volume, 20 7d Trend, 21 TCGPlayer.
-     Kept visible: #, star, Card, Tome Score, Signal, Raw NM, 30d Chg — Set is dropped since
-     it's already shown as subtext inside the Card cell (see .cs). */
-  .tbl-scroll th:nth-child(4),  .tbl-scroll td:nth-child(4),
-  .tbl-scroll th:nth-child(5),  .tbl-scroll td:nth-child(5),
-  .tbl-scroll th:nth-child(6),  .tbl-scroll td:nth-child(6),
-  .tbl-scroll th:nth-child(7),  .tbl-scroll td:nth-child(7),
-  .tbl-scroll th:nth-child(11), .tbl-scroll td:nth-child(11),
-  .tbl-scroll th:nth-child(12), .tbl-scroll td:nth-child(12),
-  .tbl-scroll th:nth-child(13), .tbl-scroll td:nth-child(13),
-  .tbl-scroll th:nth-child(14), .tbl-scroll td:nth-child(14),
-  .tbl-scroll th:nth-child(15), .tbl-scroll td:nth-child(15),
-  .tbl-scroll th:nth-child(16), .tbl-scroll td:nth-child(16),
-  .tbl-scroll th:nth-child(17), .tbl-scroll td:nth-child(17),
-  .tbl-scroll th:nth-child(19), .tbl-scroll td:nth-child(19),
-  .tbl-scroll th:nth-child(20), .tbl-scroll td:nth-child(20),
-  .tbl-scroll th:nth-child(21), .tbl-scroll td:nth-child(21)
-  { display:none; }
-  .cc{min-width:0;}
-  .cn{font-size:12.5px;}
-  /* Game/Era: segmented buttons stay the desktop control (one click, all options visible at
-     once) but wrap badly once the filter bar has to share a narrow row — past this width they
-     hand off to the equivalent <select> dropdowns instead (same state, see the JS below). */
-  .seg-desktop-only{display:none;}
-  .seg-mobile-only{display:inline-block;}
-}
-@media(min-width:901px){ .seg-mobile-only{display:none;} }
-
-@media(max-width:700px){
-  .wrap{padding:0.85rem 0.75rem 3rem;}
-  .hdr{padding:0 1rem;}
-  .pg-title{font-size:20px;}
-  .pg-hd{align-items:flex-start;}
-  .pg-meta{text-align:left;}
-  .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;}
-  .chips::-webkit-scrollbar{height:0;}
-  .chip{flex-shrink:0;}
-  .fbar{padding:0.6rem;}
-  .fgroup{flex-wrap:wrap;}
-  .sw{max-width:none;min-width:120px;}
-  .clear-btn{margin-left:0;}
-  .pbar{gap:8px;}
-  .pnote{display:none;}
-  .stats{grid-template-columns:repeat(2,1fr);}
-  #drawer{width:100vw;}
-  .tbl-scroll{max-height:60vh;}
-  .pagebar{justify-content:center;}
-  .pg-size{width:100%;justify-content:center;}
-}
-/* Smallest phones: drop two more columns so the remaining set (#, star, Card, Score, Signal)
-   never needs horizontal scroll even at ~360px. */
-@media(max-width:480px){
-  .tbl-scroll th:nth-child(10), .tbl-scroll td:nth-child(10),
-  .tbl-scroll th:nth-child(18), .tbl-scroll td:nth-child(18)
-  { display:none; }
-}
 
 /* ── Subscriber lock panel ─────────────────────────────────────────────────── */
 .since-last{position:relative;font-size:12px;color:var(--text-2);padding:9px 34px 9px 12px;background:var(--surface);border:0.5px solid var(--border);border-left:3px solid var(--gold);border-radius:6px;margin:8px 0;line-height:1.5;}
@@ -323,6 +241,90 @@ td{padding:9px 10px;vertical-align:middle;}
 #lockedPanel .lk-title{font-size:16px;font-weight:700;color:var(--gold);margin-bottom:6px;}
 #lockedPanel p{font-size:13px;color:var(--text-2);line-height:1.55;margin:0 0 6px;}
 #lockedPanel a{color:var(--gold);font-weight:600;}
+.conf-dot{display:inline-block;width:6px;height:6px;border-radius:50%;flex-shrink:0;cursor:help;margin-left:5px;vertical-align:middle;}
+.conf-High{background:var(--up);}
+.conf-Some{background:#d4a72c;}
+.conf-Thin{background:var(--text-3);}
+.act{display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:4px;white-space:nowrap;}
+.act-Active{background:var(--grade-bg);color:var(--grade-fg);}
+.act-Quiet{background:var(--surface3);color:var(--text-2);}
+.act-None{background:var(--skip-bg);color:var(--skip-fg);}
+.rp-old{color:var(--text-3);}
+.prem{font-family:var(--mono);font-size:11px;}
+.tier-txt{font-size:10.5px;color:var(--text-2);white-space:nowrap;}
+.view-q{font-size:13px;color:var(--text-2);margin:-0.4rem 0 0.8rem;line-height:1.5;}
+.view-q strong{color:var(--text);}
+.fresh{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:8px;margin-bottom:0.75rem;}
+.fresh-card{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r);padding:0.55rem 0.8rem;font-size:11.5px;color:var(--text-2);line-height:1.5;}
+.fresh-card strong{color:var(--text);}
+.fresh-card .fk{font-size:9px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-3);display:block;margin-bottom:2px;}
+.notice{font-size:12px;color:var(--text-2);padding:8px 12px;background:var(--surface);border:0.5px solid var(--border);border-left:3px solid var(--green);border-radius:6px;margin:0 0 0.75rem;line-height:1.5;}
+.notice button.link{background:none;border:0;color:var(--green);font-weight:600;cursor:pointer;padding:0;font-size:12px;text-decoration:underline;}
+.breadth{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-bottom:0.9rem;}
+.bcard{background:var(--surface);border:0.5px solid var(--border);border-radius:var(--r-lg);padding:0.7rem 0.9rem;}
+.bcard h4{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-3);margin-bottom:6px;}
+.brow{display:grid;grid-template-columns:minmax(90px,1.2fr) 2fr 52px;gap:8px;align-items:center;font-size:11.5px;padding:3px 0;}
+.brow .bl{color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.brow .bl small{color:var(--text-3);}
+.bbar{display:flex;height:9px;border-radius:5px;overflow:hidden;background:var(--surface3);}
+.bbar span{display:block;height:100%;}
+.bbar .r{background:var(--up);} .bbar .f{background:var(--surface3);} .bbar .d{background:var(--dn);}
+.brow .bm{font-family:var(--mono);font-size:10.5px;text-align:right;color:var(--text-2);}
+.bnote{font-size:10.5px;color:var(--text-3);margin-top:6px;line-height:1.45;}
+.drw-sec{margin:14px 0 4px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-3);}
+.drw-line{font-size:11.5px;color:var(--text-2);line-height:1.7;}
+.drw-btn{background:none;border:0.5px solid var(--border-str);border-radius:6px;padding:5px 10px;cursor:pointer;font-size:12px;color:var(--text-2);font-family:var(--sans);}
+.drw-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px;}
+.drw-links a{flex:1;min-width:150px;justify-content:center;display:flex;padding:9px;}
+.teaser{margin-top:14px;padding-top:12px;border-top:0.5px solid var(--border);}
+.teaser h4{font-size:13px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.teaser table{min-width:0 !important;font-size:12px;margin:6px 0;}
+.teaser td,.teaser th{padding:5px 8px;}
+.teaser .tz-note{font-size:11px;color:var(--text-3);line-height:1.5;}
+
+/* Mobile: 16 desktop columns collapse to the ones that answer "what does it cost":
+   1 #, 2 star, 3 Card, 4 Game, 5 Raw NM, 6 PSA 7, 7 PSA 8, 8 PSA 9, 9 PSA 10 est., 10 Slab premium,
+   11 PSA tier, 12 30d change, 13 Activity, 14 Last price change, 15 7d trend, 16 TCGplayer. */
+@media(max-width:900px){
+  .tbl-scroll table{min-width:0;}
+  .tbl-scroll th:nth-child(4),.tbl-scroll td:nth-child(4),
+  .tbl-scroll th:nth-child(6),.tbl-scroll td:nth-child(6),
+  .tbl-scroll th:nth-child(7),.tbl-scroll td:nth-child(7),
+  .tbl-scroll th:nth-child(9),.tbl-scroll td:nth-child(9),
+  .tbl-scroll th:nth-child(10),.tbl-scroll td:nth-child(10),
+  .tbl-scroll th:nth-child(11),.tbl-scroll td:nth-child(11),
+  .tbl-scroll th:nth-child(13),.tbl-scroll td:nth-child(13),
+  .tbl-scroll th:nth-child(15),.tbl-scroll td:nth-child(15),
+  .tbl-scroll th:nth-child(16),.tbl-scroll td:nth-child(16){display:none;}
+  .cc{min-width:0;}
+  .seg-desktop-only{display:none;}
+  .seg-mobile-only{display:inline-block;}
+}
+@media(min-width:901px){ .seg-mobile-only{display:none;} }
+@media(max-width:700px){
+  .wrap{padding:0.85rem 0.75rem 3rem;}
+  .hdr{padding:0 1rem;}
+  .hdr-product{display:none;}
+  .pg-title{font-size:20px;}
+  .pg-hd{align-items:flex-start;}
+  .pg-meta{text-align:left;}
+  .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px;}
+  .chips::-webkit-scrollbar{height:0;}
+  .chip{flex-shrink:0;}
+  .fbar{padding:0.6rem;}
+  .fgroup{flex-wrap:wrap;}
+  .sw{max-width:none;min-width:120px;}
+  .clear-btn{margin-left:0;}
+  .stats{grid-template-columns:repeat(2,1fr);}
+  #drawer{width:100vw;}
+  .tbl-scroll{max-height:60vh;}
+  .pagebar{justify-content:center;}
+  .pg-size{width:100%;justify-content:center;}
+}
+@media(max-width:480px){
+  .tbl-scroll th:nth-child(8),.tbl-scroll td:nth-child(8),
+  .tbl-scroll th:nth-child(14),.tbl-scroll td:nth-child(14){display:none;}
+}
 </style>
 </head>
 <body>
@@ -332,19 +334,17 @@ td{padding:9px 10px;vertical-align:middle;}
     <div class="hdr-dot"></div><span class="hdr-name">Tome Collective</span>
   </a>
   <div class="hdr-div"></div>
-  <span class="hdr-product">Tome Vault: TCG Arbitrage</span>
+  <span class="hdr-product">Tome Vault: Raw &amp; Graded</span>
   <div class="hdr-right">
-    <a class="hdr-report" href="tome-score-methodology.html" target="_blank" rel="noopener" title="How the Tome Score, Grade Profit, and Crack Profit are computed" style="text-decoration:none;display:inline-flex;align-items:center;">How it works</a><button class="hdr-report" id="reportBtn" title="Report a pricing issue or bug">🚩 Report an issue</button>
+    <a class="hdr-report" href="tome-score-methodology.html" target="_blank" rel="noopener" title="Where the prices come from, how the PSA estimates work, and how accurate they have been" style="text-decoration:none;display:inline-flex;align-items:center;">How it works</a><button class="hdr-report" id="reportBtn" title="Report a pricing issue or bug">🚩 Report an issue</button>
     <span class="hdr-pill">VAULT</span>
   </div>
 </header>
 
-<!-- Report-an-issue modal — posts to the worker's /report endpoint, which forwards to
-     Tome Collective's Discord. Top-right, always available, not tied to any one card. -->
 <div id="reportOverlay"></div>
 <div id="reportModal">
   <h3>Report an issue</h3>
-  <p class="rm-sub">Spot a price that looks wrong, a broken column, or anything else off? Tell us — this posts straight to our Discord.</p>
+  <p class="rm-sub">Spot a price that looks wrong, a broken column, or anything else off? Tell us. This posts straight to our Discord.</p>
   <label for="rmCard">Card or area (optional)</label>
   <input type="text" id="rmCard" placeholder="e.g. Charizard Star (Delta Species), or “PSA 9 column”">
   <label for="rmMsg">What's wrong?</label>
@@ -358,41 +358,47 @@ td{padding:9px 10px;vertical-align:middle;}
 </div>
 
 <div id="lockedPanel">
-  <div class="lk-title">Tome Vault subscribers only</div>
-  <p>This dashboard's live data is part of Tome Vault. Log in and open it from the Dashboards page on <a href="https://read.tomecollective.com/p/dashboards" target="_blank" rel="noopener">read.tomecollective.com</a> (that button carries your personal access), or subscribe at <a href="https://tomecollective.com" target="_blank" rel="noopener">tomecollective.com</a>.</p>
+  <div class="lk-title">Raw &amp; Graded is part of Tome Vault</div>
+  <p>Raw &amp; Graded shows today's raw price next to PSA 7, 8 and 9 prices for Pokémon, Lorcana and One Piece cards priced $10 and up, with when each price last changed. Log in and open it from the Dashboards page on <a href="https://read.tomecollective.com/p/dashboards" target="_blank" rel="noopener">read.tomecollective.com</a> (that button carries your personal access), or subscribe at <a href="https://tomecollective.com" target="_blank" rel="noopener">tomecollective.com</a>.</p>
   <p id="lockedDetail"></p>
+  <div class="teaser" id="teaser"></div>
 </div>
 
 <div class="wrap" id="viewMain">
 
   <div class="pg-hd">
     <div>
-      <div class="pg-eye">Tome Collective · TCG · Market Analysis</div>
-      <div class="pg-title">Tome Vault: TCG Arbitrage</div>
-      <div class="pg-sub">Cross-game TCG pricing analysis across Pokémon, Lorcana, and One Piece, with grading and crack-profitability.</div>
-      <div style="font-size:11px;color:var(--text-3);margin-top:2px;">Powered by Tome Analytics</div>
-      <div style="margin-top:6px;font-size:11px;color:var(--text-3);background:var(--surface);border:0.5px solid var(--border);border-left:3px solid var(--gold);border-radius:6px;padding:6px 10px;max-width:640px;">
-      <strong style="color:var(--text-2)">Beta note:</strong> raw prices and 30-day momentum are live from JustTCG. PSA 7/8/9 prices are real JustTCG market data where available (a "~" prefix means JustTCG had no listing for that card and grade, so it falls back to an era-calibrated estimate instead). PSA 10 and population remain model estimates until further graded-data integration — treat grade signals as directional. Tome Score ranks near-term opportunity, not verified long-term appreciation — true hold/appreciation scoring needs population, rarity, and multi-year trend data we don't have yet, and is a planned future enhancement.
+      <div class="pg-eye">Tome Collective · TCG · Price reference</div>
+      <div class="pg-title">Tome Vault: Raw &amp; Graded</div>
+      <div class="pg-sub">Raw Near Mint prices next to PSA 7, 8 and 9 prices for Pokémon, Lorcana and One Piece cards, with how recently each price changed and how actively each card trades.</div>
+      <div style="margin-top:6px;font-size:11px;color:var(--text-3);background:var(--surface);border:0.5px solid var(--border);border-left:3px solid var(--gold);border-radius:6px;padding:6px 10px;max-width:660px;line-height:1.5;">
+        <strong style="color:var(--text-2)">About these numbers:</strong> raw prices are the TCGplayer Near Mint market price, via JustTCG. PSA 7, 8 and 9 are JustTCG graded prices where a listing exists; a "~" means there wasn't one, so an era-based estimate is shown. PSA 10 is always an estimate. This is a price reference, not a recommendation to buy, sell or grade.
+      </div>
+      <div id="onboardTip" style="display:none;margin-top:8px;font-size:11px;color:var(--text-2);background:var(--surface);border:0.5px solid var(--border);border-left:3px solid var(--green);border-radius:6px;padding:8px 10px;max-width:660px;">
+        <strong style="color:var(--text)">New here?</strong> Pick a question below to change the view. Search for any card by name, set or number. Click a row for its graded prices, 90-day range and set checklist, and star a card (☆) to add it to <b>My Cards</b>.
+        <button id="onboardDismiss" style="margin-left:8px;background:none;border:none;color:var(--text-3);text-decoration:underline;cursor:pointer;font-size:11px;padding:0;">Got it</button>
+      </div>
     </div>
-    <div id="onboardTip" style="display:none;margin-top:8px;font-size:11px;color:var(--text-2);background:var(--surface);border:0.5px solid var(--border);border-left:3px solid var(--green);border-radius:6px;padding:8px 10px;max-width:640px;">
-      <strong style="color:var(--text)">New here? Start with the chips above:</strong> <b>Top Scores</b> is the general-purpose "what looks good right now" view. <b>Best Cracks</b> and <b>Best Grades</b> narrow to the two concrete plays this tool is built around — buy a slab and crack it, or buy raw and send it in. Click any row for the full breakdown, and star a card (⭐) to add it to <b>My Cards</b>. The fee and sale-rate controls above the table change every profit number live, so it's worth matching them to how you'd actually sell.
-      <button id="onboardDismiss" style="margin-left:8px;background:none;border:none;color:var(--text-3);text-decoration:underline;cursor:pointer;font-size:11px;padding:0;">Got it</button>
-    </div>
-    </div>
-    <div class="pg-meta"><strong id="dateLabel"></strong>Live pricing · <span style="color:var(--gold);font-weight:600">BETA</span></div>
+    <div class="pg-meta"><strong id="dateLabel"></strong>Live pricing</div>
   </div>
 
-  <!-- Quick-sort chips -->
+  <div class="fresh" id="freshness"></div>
+
   <div class="chips" id="chips">
-    <button class="chip active" data-preset="holds"><span class="chip-icon">🏆</span>Top Scores<span class="chip-count" id="cHolds">—</span></button>
-    <button class="chip" data-preset="cracks"><span class="chip-icon">🔨</span>Best Cracks<span class="chip-count" id="cCracks">—</span></button>
-    <button class="chip" data-preset="grades"><span class="chip-icon">🎯</span>Best Grades<span class="chip-count" id="cGrades">—</span></button>
-    <button class="chip" data-preset="movers"><span class="chip-icon">📈</span>Biggest Movers<span class="chip-count" id="cMovers">—</span></button>
-    <button class="chip" id="watchChip"><span class="chip-icon">⭐</span>My Cards<span class="chip-count" id="cWatch">0</span></button><span id="watchSyncState" style="font-size:10.5px;color:var(--text-3);margin-left:6px;align-self:center;"></span>
+    <button class="chip active" data-view="prices"><span class="chip-icon">💲</span>Today's prices<span class="chip-count" id="cPrices">—</span></button>
+    <button class="chip" data-view="graded"><span class="chip-icon">🏷️</span>Raw vs graded<span class="chip-count" id="cGraded">—</span></button>
+    <button class="chip" data-view="trading"><span class="chip-icon">🔄</span>Actively trading<span class="chip-count" id="cTrading">—</span></button>
+    <button class="chip" data-view="movement"><span class="chip-icon">📊</span>Where prices moved<span class="chip-count" id="cMovement">—</span></button>
+    <button class="chip" data-view="mine"><span class="chip-icon">⭐</span>My Cards<span class="chip-count" id="cWatch">0</span></button><span id="watchSyncState" style="font-size:10.5px;color:var(--text-3);margin-left:6px;align-self:center;"></span>
   </div>
+  <div class="view-q" id="viewQ"></div>
+  <div id="viewExtra"></div>
 
-  <!-- Filters -->
   <div class="fbar">
+    <div class="sw">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      <input type="text" id="search" placeholder="Find a card: name, set or number"/>
+    </div>
     <div class="fgroup"><span class="flbl">Game</span>
       <div class="seg seg-desktop-only" id="gameSeg">
         <button class="sb active" data-v="">All</button>
@@ -401,10 +407,7 @@ td{padding:9px 10px;vertical-align:middle;}
         <button class="sb" data-v="One Piece">One Piece</button>
       </div>
       <select class="seg-mobile-only" id="gameSelect">
-        <option value="">All</option>
-        <option value="Pokemon">Pokémon</option>
-        <option value="Lorcana">Lorcana</option>
-        <option value="One Piece">One Piece</option>
+        <option value="">All</option><option value="Pokemon">Pokémon</option><option value="Lorcana">Lorcana</option><option value="One Piece">One Piece</option>
       </select>
     </div>
     <div class="fdiv"></div>
@@ -415,103 +418,65 @@ td{padding:9px 10px;vertical-align:middle;}
         <button class="sb" data-v="modern">Modern</button>
       </div>
       <select class="seg-mobile-only" id="eraSelect">
-        <option value="">All</option>
-        <option value="vintage">Vintage</option>
-        <option value="modern">Modern</option>
+        <option value="">All</option><option value="vintage">Vintage</option><option value="modern">Modern</option>
       </select>
     </div>
     <div class="fdiv"></div>
     <div class="fgroup"><span class="flbl">Price</span>
       <div class="prange">
-        <input type="number" id="minPriceInput" class="pr-input pr-input-min" placeholder="Min $25" min="0" step="1" inputmode="numeric">
+        <span class="pr-dollar">$</span><input type="number" id="minPriceInput" class="pr-input pr-input-min" placeholder="Min 10" min="0" step="1" inputmode="numeric">
         <span class="pr-sep">–</span>
         <span class="pr-dollar">$</span><input type="number" id="maxPriceInput" class="pr-input" placeholder="Max" min="0" step="1" inputmode="numeric">
       </div>
     </div>
-    <div class="fdiv"></div>
-    <select id="setFilter"><option value="">All Sets</option></select>
-    <select id="sigFilter">
-      <option value="">All Signals</option>
-      <option value="Crack & Flip">Crack &amp; Flip</option>
-      <option value="Grade Raw">Grade Raw</option>
-      <option value="Strong Score">Strong Score</option>
-      <option value="Watch">Watch</option>
-      <option value="Skip">Skip</option>
+    <select id="setFilter"><option value="">All sets</option></select>
+    <select id="actFilter" title="How often the raw price changed in the last 30 days">
+      <option value="">Any activity</option>
+      <option value="Active">Active (4+ price changes in 30 days)</option>
+      <option value="Quiet">Quiet (1 to 3)</option>
+      <option value="None">No price change in 30 days</option>
     </select>
-    <div class="sw">
-      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
-      <input type="text" id="search" placeholder="Card, set, or number…"/>
-    </div>
+    <select id="psaFilter">
+      <option value="">All PSA data</option>
+      <option value="live">Live PSA 9 price only</option>
+    </select>
     <span class="fcount" id="fcount">—</span>
     <button class="clear-btn" id="exportBtn">Export CSV</button>
-    <button class="clear-btn" id="clearBtn">Clear</button>
+    <button class="clear-btn" id="clearBtn" style="margin-left:0">Clear</button>
   </div>
 
-  <!-- Profit controls -->
-  <div class="pbar">
-    <span class="plbl">PSA fee:<span class="info-ic" data-tip="Auto matches each card to the cheapest real PSA tier its value qualifies for (PSA requires the submission tier to cover the card's declared value) — a $50 card and a $5,000 card pay different real fees. The manual buttons instead force one fixed fee across every card." onclick="event.stopPropagation()">ⓘ</span></span>
-    <div class="seg" id="feeBtns">
-      <button class="fee-btn active" data-fee="auto">Auto</button>
-      <button class="fee-btn" data-fee="80">Regular $80</button>
-      <button class="fee-btn" data-fee="150">Express $150</button>
-      <button class="fee-btn" data-fee="350">Super Express $350</button>
-      <button class="fee-btn" data-fee="600">Walk-Through $600</button>
-    </div>
-    <span style="width:1px;height:18px;background:var(--border-md);"></span>
-    <span class="plbl">Net sale rate:</span>
-    <input type="range" id="saleSlider" min="60" max="90" value="80" step="5" style="width:100px;">
-    <span class="plbl mono" id="saleLbl" style="min-width:32px;">80%</span>
-    <span style="width:1px;height:18px;background:var(--border-md);"></span>
-    <span class="plbl">Crack vs:</span>
-    <div class="seg" id="crackSeg">
-      <button class="fee-btn" data-v="9">PSA 9</button>
-      <button class="fee-btn active" data-v="8">PSA 8</button>
-      <button class="fee-btn" data-v="7">PSA 7</button>
-    </div>
-    <span class="pnote">eBay ~85% · TCGPlayer ~87% · Buylist ~65% · Cracked cards are valued at full NM raw price, net of your sale rate</span>
-  </div>
-
-  <!-- Stats -->
   <div class="stats">
     <div class="stat"><div class="stat-lbl">Showing</div><div class="stat-val" id="sTot">—</div><div class="stat-sub">after filters</div></div>
-    <div class="stat"><div class="stat-lbl">Crack targets</div><div class="stat-val" id="sCrack" style="color:var(--crack-fg)">—</div><div class="stat-sub">net positive</div></div>
-    <div class="stat"><div class="stat-lbl">Grade targets</div><div class="stat-val" id="sGrade" style="color:var(--grade-fg)">—</div><div class="stat-sub">typical ROI ≥ 35%</div></div>
-    <div class="stat"><div class="stat-lbl">Top Scores</div><div class="stat-val" id="sHold" style="color:var(--hold-fg)">—</div><div class="stat-sub">Tome Score 75+</div></div>
-    <div class="stat"><div class="stat-lbl">Best crack</div><div class="stat-val" id="sBC" style="color:var(--crack-fg)">—</div><div class="stat-sub" id="sBCN"></div></div>
-    <div class="stat"><div class="stat-lbl">Best max ROI</div><div class="stat-val" id="sBG" style="color:var(--grade-fg)">—</div><div class="stat-sub" id="sBGN"></div></div>
+    <div class="stat"><div class="stat-lbl">Live PSA 9 price</div><div class="stat-val" id="sLive">—</div><div class="stat-sub" id="sLiveSub">of the cards shown</div></div>
+    <div class="stat"><div class="stat-lbl">Actively trading</div><div class="stat-val" id="sActive">—</div><div class="stat-sub">4+ price changes in 30 days</div></div>
+    <div class="stat"><div class="stat-lbl">Repriced in 30 days</div><div class="stat-val" id="sRepriced">—</div><div class="stat-sub">share of cards shown</div></div>
+    <div class="stat"><div class="stat-lbl">PSA estimate accuracy</div><div class="stat-val" id="sAcc">—</div><div class="stat-sub" id="sAccSub">within 15% of live PSA 9</div></div>
   </div>
 
-  <!-- Table -->
   <div class="tbl-outer"><div class="tbl-scroll">
     <table>
       <thead><tr>
         <th class="ns" style="width:30px">#</th>
         <th class="ns" style="width:30px">⭐</th>
-        <th data-col="name" style="width:175px">Card<span class="arr">↕</span></th>
-        <th data-col="set" style="width:130px">Set<span class="arr">↕</span></th>
-        <th data-col="num" style="width:70px">Card #<span class="arr">↕</span></th>
+        <th data-col="name" style="width:210px">Card<span class="arr">↕</span></th>
         <th data-col="game" style="width:74px">Game<span class="arr">↕</span></th>
-        <th data-col="era" style="width:66px">Era<span class="arr">↕</span></th>
-        <th data-col="tomeScore" class="sorted" style="width:76px">Tome Score<span class="info-ic" data-tip="Tome Score (0–100) ranks how attractive a card looks for near-term action — not long-term price appreciation. It weighs three things: realistic (PSA 9-typical) grading upside, 30-day price momentum, and entry price — higher scores mean stronger short-term candidates. Long-term hold/appreciation scoring isn't supported yet (it needs population, rarity, and multi-year trend data we don't have) — that's a planned future enhancement. The exact weighting keeps evolving as our data improves. The small dot next to the score is a data-confidence indicator (green = high, gold = partial, gray = thin) — see the card detail panel for what it's based on." onclick="event.stopPropagation()">ⓘ</span><span class="arr">↓</span></th>
-        <th data-col="signal" style="width:112px">Signal<span class="info-ic" data-tip="Crack & Flip: cracking a slab and reselling raw beats buying raw and grading it. Grade Raw: PSA 9-typical grading ROI clears a 35% minimum. Strong Score / Watch: doesn't clear a grading signal outright, but scores 75+ / 55+ on Tome Score. Skip: none of the above." onclick="event.stopPropagation()">ⓘ</span><span class="arr">↕</span></th>
-        <th data-col="raw" style="width:64px">Raw NM<span class="arr">↕</span></th>
-        <th data-col="p7" style="width:58px">PSA 7<span class="info-ic" data-tip="Real PSA 7 market price from JustTCG when available. A '~' prefix means JustTCG has no PSA 7 listing for this card yet, so this falls back to an era-calibrated estimate — one anchored near raw price rather than derived from observed PSA 7 sales, since we don't have any to calibrate against." onclick="event.stopPropagation()">ⓘ</span><span class="arr">↕</span></th>
-        <th data-col="p8" style="width:64px">PSA 8<span class="info-ic" data-tip="Real PSA 8 market price from JustTCG when available. A '~' prefix means JustTCG has no PSA 8 listing for this card yet, so this falls back to an era-calibrated estimate instead." onclick="event.stopPropagation()">ⓘ</span><span class="arr">↕</span></th>
-        <th data-col="p9" style="width:64px">PSA 9<span class="info-ic" data-tip="Real PSA 9 market price from JustTCG when available. A '~' prefix means JustTCG has no PSA 9 listing for this card yet, so this falls back to an era-calibrated estimate instead." onclick="event.stopPropagation()">ⓘ</span><span class="arr">↕</span></th>
-        <th data-col="p10" style="width:62px">PSA 10 est.<span class="arr">↕</span></th>
-        <th data-col="dispCrack" style="width:96px">Crack Profit<span class="info-ic" data-tip="Profit from buying the PSA slab at its market price, cracking it out of the holder, and reselling the card at full NM raw pricing, net of your selected net sale rate. Basis follows the Crack vs. toggle above." onclick="event.stopPropagation()">ⓘ</span><span class="arr">↕</span></th>
-        <th data-col="gradeProfit" style="width:120px">Grade Profit<span class="info-ic" data-tip="Range of profit outcomes from buying this card raw now and sending it to PSA, depending on what grade it actually comes back as: PSA 8 (floor) to PSA 10 (ceiling). Sale proceeds at your net sale rate, minus the raw cost and the selected PSA grading fee. A raw card doesn't always come back a 10 — see the card detail panel for the typical (PSA 9) outcome specifically." onclick="event.stopPropagation()">ⓘ</span><span class="arr">↕</span></th>
-        <th data-col="gradeROI" style="width:96px">Max Grade ROI<span class="info-ic" data-tip="Best-case ROI if the raw card comes back a perfect PSA 10 — a ceiling, not an expectation. Most raw cards don't grade a 10. Check the Grade Profit range and the card detail panel for the more realistic PSA 8/9 outcomes." onclick="event.stopPropagation()">ⓘ</span><span class="arr">↕</span></th>
-        <th data-col="mom" style="width:66px">30d Chg<span class="arr">↕</span></th>
-        <th data-col="chgCount30d" style="width:70px">Volume<span class="info-ic" data-tip="Number of recorded price-change events on this card in the last 30 days, from JustTCG — a rough proxy for trading activity, not a literal sales count. Low or zero volume often means thin liquidity, and 30d Chg may be unreliable or missing for these cards." onclick="event.stopPropagation()">ⓘ</span><span class="arr">↕</span></th>
-        <th class="ns" style="width:72px">7d Trend</th>
-        <th class="ns" style="width:80px">TCGPlayer</th>
+        <th data-col="raw" class="sorted" style="width:70px">Raw NM<span class="info-ic" data-tip="TCGplayer Near Mint market price for the ungraded card, via JustTCG." onclick="event.stopPropagation()">ⓘ</span><span class="arr">↓</span></th>
+        <th data-col="p7" style="width:62px">PSA 7<span class="info-ic" data-tip="JustTCG's PSA 7 price when a listing exists. A '~' means there was no listing, so an era-based estimate is shown instead." onclick="event.stopPropagation()">ⓘ</span><span class="arr">↕</span></th>
+        <th data-col="p8" style="width:62px">PSA 8<span class="info-ic" data-tip="JustTCG's PSA 8 price when a listing exists. A '~' means there was no listing, so an era-based estimate is shown instead." onclick="event.stopPropagation()">ⓘ</span><span class="arr">↕</span></th>
+        <th data-col="p9" style="width:64px">PSA 9<span class="info-ic" data-tip="JustTCG's PSA 9 price when a listing exists. A '~' means there was no listing, so an era-based estimate is shown instead." onclick="event.stopPropagation()">ⓘ</span><span class="arr">↕</span></th>
+        <th data-col="p10" style="width:66px">PSA 10<span class="info-ic" data-tip="Always an era-based estimate. There is no live PSA 10 price source yet." onclick="event.stopPropagation()">ⓘ</span><span class="arr">↕</span></th>
+        <th data-col="premium" style="width:70px">Slab premium<span class="info-ic" data-tip="The live PSA 9 price divided by the raw price. 2.0× means a PSA 9 copy lists for twice the raw card. Shown only when there is a live PSA 9 price." onclick="event.stopPropagation()">ⓘ</span><span class="arr">↕</span></th>
+        <th class="ns" style="width:92px">PSA tier<span class="info-ic" data-tip="The PSA service level a card at this value falls under (declared value based on its PSA 10 estimate). PSA's own fee table, for reference." onclick="event.stopPropagation()">ⓘ</span></th>
+        <th data-col="mom" style="width:66px">30d change<span class="arr">↕</span></th>
+        <th data-col="chgCount30d" style="width:78px">Activity<span class="info-ic" data-tip="How many times the raw price changed in the last 30 days. Active is 4 or more, Quiet is 1 to 3. A card with no changes is thinly traded, so its price may be out of date." onclick="event.stopPropagation()">ⓘ</span><span class="arr">↕</span></th>
+        <th data-col="repriced" style="width:88px">Last price change<span class="info-ic" data-tip="When the raw price last changed, read from the last 7 days of daily prices. Older changes show as 1 to 4 weeks ago, and cards with no change in 30 days say so." onclick="event.stopPropagation()">ⓘ</span><span class="arr">↕</span></th>
+        <th class="ns" style="width:72px">7d trend</th>
+        <th class="ns" style="width:80px">TCGplayer</th>
       </tr></thead>
       <tbody id="tbody"></tbody>
     </table>
   </div></div>
 
-  <!-- Pagination -->
   <div class="pagebar" id="pagebar">
     <div class="pg-size">
       <span class="plbl">Rows per page:</span>
@@ -532,29 +497,26 @@ td{padding:9px 10px;vertical-align:middle;}
     </div>
   </div>
 
-  <!-- Detail drawer -->
   <div id="drawerOverlay" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.35);z-index:400;"></div>
   <div id="drawer" style="display:none;position:fixed;top:0;right:0;bottom:0;width:min(420px,92vw);background:var(--surface);border-left:0.5px solid var(--border-str);z-index:401;overflow-y:auto;padding:1.25rem;box-shadow:-8px 0 30px rgba(0,0,0,0.15);"></div>
   <img id="hoverPreview" alt=""/>
   <div id="infoTip"></div>
 
   <div class="footer">
-    <div>© Tome Collective · <a href="https://tomecollective.com" target="_blank">tomecollective.com</a> · Pricing data provided by <a href="https://justtcg.com" target="_blank" rel="noopener">JustTCG</a></div>
-    <div class="disclaimer">Informational only — not investment or financial advice. PSA 7/8/9 prices are real JustTCG market data where available, falling back to an era-calibrated estimate (marked "~") when JustTCG has no listing for that card and grade; PSA 10 remains a model estimate for every card. Grade Profit shows a range across possible outcomes (PSA 8 floor to PSA 10 ceiling); Max Grade ROI is the PSA 10 best case, not an expectation — actual grading outcomes vary by card condition and centering, and most raw cards do not come back a 10. Cracking slabs is irreversible. Crack Profit assumes the cracked card resells at full NM raw pricing, net of your selected net sale rate — actual resale value can vary with real condition and centering. Cards under $10 are excluded. Every formula, the PSA fee table, and a coverage FAQ are on the <a href="tome-score-methodology.html" style="color:var(--green)">Tome Score methodology</a> page. Era classifications (Vintage / Modern) follow our published <a href="era-methodology.html" style="color:var(--green)">era methodology</a> — Modern is XY forward, Vintage is anything before XY. TCGPlayer links are affiliate links — Tome Collective may earn a commission at no additional cost to you. Verify all prices before acting.</div>
+    <div>© Tome Collective · <a href="https://tomecollective.com" target="_blank">tomecollective.com</a> · Raw prices: TCGplayer Near Mint market price, via <a href="https://justtcg.com" target="_blank" rel="noopener">JustTCG</a></div>
+    <div class="disclaimer">Informational only. Raw &amp; Graded is a price reference, not investment or financial advice and not a recommendation to buy, sell, grade or crack any card. PSA 7, 8 and 9 prices are JustTCG graded prices where a listing exists and era-based estimates (marked "~") where it doesn't; PSA 10 is always an estimate. Listed prices are not sale prices, and a card's real condition decides what it's worth. Cards under $10 are not tracked. Sources, estimates and how accurate they have been are on the <a href="tome-score-methodology.html" style="color:var(--green)">How it works</a> page; Vintage and Modern follow our <a href="era-methodology.html" style="color:var(--green)">era methodology</a>. TCGplayer links are affiliate links, so Tome Collective may earn a commission at no extra cost to you.</div>
   </div>
 </div>
 
 <script>
 // ═══ CONFIG ════════════════════════════════════════════════════════════════════
-let SALE_RATE = 0.80;
+// Raw & Graded is a price reference: raw NM next to PSA 7/8/9 (live where JustTCG has a
+// listing, era-based estimate where not) and a PSA 10 estimate, with how fresh each price
+// is. It deliberately computes no profit, score or buy/sell signal (Dec 10, 2026 rebuild,
+// replacing the earlier "TCG Arbitrage" view).
 
-// PSA's real single-card grading tiers (sourced from psacard.com, Aug 2026 — PSA revises
-// pricing periodically, so re-verify these if they start looking stale). Each tier has a
-// fee AND a max declared-value cap: PSA requires the submission tier to match the card's
-// value for insurance purposes, so a $5,000 card genuinely cannot go in at the cheapest
-// tier. The old flat "Value $25" tier this replaced is PSA's single-card Value service,
-// which is paused as of this writing — the only sub-$80 path today is a 50-card-minimum
-// bulk submission, not realistic for grading one card at a time, so it's excluded here.
+// PSA's single-card service levels (psacard.com, Aug 2026). Shown for reference only: the
+// level a card at this value would be submitted under. Re-verify if PSA revises pricing.
 const FEE_TIERS = [
   { name: 'Regular',       fee: 80,    cap: 1500 },
   { name: 'Express',       fee: 150,   cap: 2500 },
@@ -566,44 +528,34 @@ const FEE_TIERS = [
   { name: 'Premium 5',     fee: 5000,  cap: 250000 },
   { name: 'Premium 10',    fee: 10000, cap: Infinity },
 ];
-// Cheapest tier whose declared-value cap covers `v` — falls through to the top tier for
-// anything above even Premium 5's cap. Declared value should reflect what you'd actually
-// insure the submission for; see feeForCard below for which of a card's prices that means.
-function feeForValue(v) {
-  return FEE_TIERS.find(t => v <= t.cap) || FEE_TIERS[FEE_TIERS.length - 1];
-}
-// The value PSA needs declared is the submission's insured worth — practically, that's
-// what the card could be worth once graded, not its raw price today, since that's the
-// exposure you're covering. Using the PSA 10 ceiling is the conservative (safe) choice:
-// under-declaring risks a denied claim, over-declaring just costs a bit more.
-function feeForCard(c) {
-  return feeForValue(c.p10 ?? c.raw);
-}
+const feeForValue = v => FEE_TIERS.find(t => v <= t.cap) || FEE_TIERS[FEE_TIERS.length - 1];
+// Declared value is what the card could be worth once graded, so the PSA 10 estimate is used.
+const feeForCard = c => feeForValue(c.p10 ?? c.raw);
+const fmtCap = cap => cap === Infinity ? 'any value' : 'up to $' + cap.toLocaleString();
 
-let PSA_FEE_MODE = 'auto';   // 'auto' = feeForCard() per row; otherwise a fixed fee number
-                              // applied to every row via the manual override buttons.
-let CRACK_BASIS = '8';   // '9' | '8' | '7' — which PSA slab the Crack Profit column benchmarks
-// Cracking a slab returns a raw card, and once it's out of the holder it sells on the raw
-// market like any other raw card — buyers of raw singles aren't grading it. So a cracked
-// card is valued at full NM raw price, not some fraction of it. (A prior version applied a
-// PSA-9→92.5%/PSA-8→77.5% "condition haircut" here, treating a cracked slab as worth less
-// than NM; that's not how the raw market actually prices these.) Net sale rate is what
-// actually eats into the return on the way out.
-// "Grade Raw" signal threshold, in %, measured against PSA 9 ("typical") ROI — not PSA 10.
-// Gating on the PSA 10 ceiling made every card in the catalog qualify (min observed ROI was
-// +307%), so Hold/Accumulate were mathematically unreachable. 35 sits almost exactly at the
-// catalog's own PSA-9-basis median (measured 34.9% across 1,400 live cards), so roughly half
-// of cards that clear breakeven actually earn the "Grade Raw" call — the rest fall through to
-// be scored as Tome Score candidates instead.
-const GRADE_ROI_THRESHOLD = 35;
-const HARD_PRICE_FLOOR = 10;   // cards below this are excluded at the data layer (matches the $10+ display floor)
+const HARD_PRICE_FLOOR = 10;   // cards below this are excluded at the data layer
+const ACTIVE_MIN = 4;          // 4+ price changes in 30 days = Active; 1-3 = Quiet; 0 = None
+const ACCURACY_BAND = 0.15;    // PSA 9 estimate counts as accurate within 15% of the live price
 
-const TCG = 'https://www.tcgplayer.com/search/all/product';
-const tcgHref = (n,g) => `${TCG}?q=${encodeURIComponent(n)}&utm_source=tomecollective&utm_medium=affiliate&utm_campaign=${g.toLowerCase().replace(/\s+/g,'')}`;
-// TCGPlayer's own product-image CDN, addressed by tcgplayerId — same photos shown on TCGPlayer.com.
+// TCGplayer partner (affiliate) link, same pattern as the Set Tracker and set overviews.
+// Lands on the exact product when JustTCG gives a tcgplayerId, otherwise on a search.
+const TCGP_SEARCH = { 'Pokemon': 'pokemon', 'Lorcana': 'lorcana', 'One Piece': 'one-piece-card-game' };
+function tcgHref(c) {
+  const num = c.num && c.num !== '—' ? c.num : '';
+  const q = c.game === 'One Piece' && num ? num : (c.name + (num ? ' ' + num : ''));
+  const target = c.tcgplayerId
+    ? `https://www.tcgplayer.com/product/${encodeURIComponent(c.tcgplayerId)}`
+    : `https://www.tcgplayer.com/search/${TCGP_SEARCH[c.game] || 'all'}/product?q=${encodeURIComponent(q)}`;
+  return `https://partner.tcgplayer.com/c/4128198/1830156/21018?u=${encodeURIComponent(target)}&utm_campaign=raw-and-graded&utm_medium=referral&utm_source=read.tomecollective.com`;
+}
+// TCGplayer's product-image CDN, addressed by tcgplayerId.
 const tcgImg = (id, w) => `https://tcgplayer-cdn.tcgplayer.com/product/${id}_${w}w.jpg`;
 
-// ═══ LIVE DATA — JustTCG via Cloudflare Worker proxy ═══════════════════════════
+// Set Tracker (free checklists). Same origin, so its saved checklists are readable here.
+const SET_TRACKER = 'https://tomecollective.github.io/tome-collective-dashboards/dashboards/set-value/';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+
+// ═══ LIVE DATA: JustTCG via the tome-proxy Worker ══════════════════════════════
 const WORKER_URL = 'https://tome-proxy.tomecollective.workers.dev';
 
 // ── Subscriber access key ───────────────────────────────────────────────────────
@@ -640,7 +592,8 @@ const SUB_ID = (() => {
       try { localStorage.setItem('tome_sid', sid); } catch (e) {}
     } else {
       sid = null;
-      try { sid = localStorage.getItem('tome_sid'); } catch (e) {}
+      try { sid = localStorage.getItem('tome_sid') || sessionStorage.getItem('tome_sid'); } catch (e) {}
+      if (sid && !/^sub_[0-9a-f-]{36}$/i.test(sid)) sid = null;
     }
   } catch (e) {}
   return sid || '';
@@ -661,7 +614,7 @@ function showLocked(reason) {
   panel.style.display = 'block';
   const detail = {
     inactive: 'Your subscription is no longer active. Renew on read.tomecollective.com to restore access.',
-    tier: 'Your plan does not include TCG Arbitrage. Tome Vault or the Edge + Vault Bundle unlocks it.',
+    tier: 'Your plan does not include Raw & Graded. Tome Vault or the Edge + Vault Bundle unlocks it.',
     unknown: 'We could not match this link to a subscription. Log in on read.tomecollective.com and open the dashboard from the Dashboards page again.',
     retry: 'We could not verify your subscription just now. Refresh in a minute.',
   }[reason] || ((SUB_KEY || SUB_ID)
@@ -670,6 +623,7 @@ function showLocked(reason) {
   if (reason === 'unknown' || reason === 'inactive') { try { localStorage.removeItem('tome_sid'); } catch (e) {} }
   const main = document.getElementById('viewMain');
   if (main) main.style.display = 'none';
+  renderTeaser();
 }
 // All Worker calls go through here so the key rides as a header (never as a query
 // string on the data requests) and a 401 {locked:true} swaps in the lock panel.
@@ -723,7 +677,7 @@ function classifyEra(game, setId) {
   return POKEMON_SET_ERA.get(setId) || 'modern';
 }
 
-// ── Graded-value estimation (BETA) ──────────────────────────────────────────────
+// ── Graded-value estimation ──────────────────────────────────────────────
 // PSA 7/8/9 are now backed by real per-card JustTCG graded prices (see
 // applyGradedPriceSnapshot below) whenever JustTCG has a graded listing for that
 // card. These era-calibrated multipliers are the FALLBACK for p7/p8/p9, used when
@@ -763,19 +717,38 @@ const GAME_SLUGS = {
   'One Piece': 'one-piece-card-game',
 };
 
+
+// When the raw price last changed. JustTCG gives 7 daily points ({p, t}) plus a 30-day
+// count of price changes, so a change inside the last week is dated exactly; an older one
+// can only be placed as "1 to 4 weeks ago"; a card with no change in 30 days says so.
+function lastChangeOf(nm) {
+  const hist = (nm.priceHistory || [])
+    .filter(pt => pt && pt.p != null && pt.t != null && isFinite(pt.p) && isFinite(pt.t))
+    .map(pt => ({ p: Number(pt.p), t: Number(pt.t) > 1e12 ? Number(pt.t) : Number(pt.t) * 1000 }))
+    .sort((a, b) => a.t - b.t);
+  for (let i = hist.length - 1; i > 0; i--) {
+    if (Math.abs(hist[i].p - hist[i - 1].p) >= 0.005) {
+      const days = Math.max(0, Math.floor((Date.now() - hist[i].t) / 86400000));
+      return { days, label: days === 0 ? 'today' : days === 1 ? '1 day ago' : days + ' days ago', sortKey: days };
+    }
+  }
+  const n = nm.priceChangesCount30d || 0;
+  if (n > 0) return { days: null, label: hist.length > 1 ? '1 to 4 weeks ago' : 'in the last 30 days', sortKey: 19 };
+  return { days: null, label: 'over 30 days ago', sortKey: 45 };
+}
+
 function mapCard(apiCard, game) {
-  // Prefer the Near Mint variant; exclude Sealed products entirely
+  // Near Mint variant; sealed products excluded entirely
   const variants = (apiCard.variants || []).filter(v => v.condition !== 'Sealed');
   if (!variants.length) return null;
   const nm = variants.find(v => v.condition === 'Near Mint') || variants[0];
   const raw = parseFloat(nm.price);
   if (!raw || raw < HARD_PRICE_FLOOR) return null;
-
-  const setName = apiCard.set_name || apiCard.set || '';
   const era = classifyEra(game, apiCard.set);
   const est = estimateGraded(raw, era);
   const tpid = apiCard.tcgplayerId || null;
-
+  const lc = lastChangeOf(nm);
+  const upd = Number(nm.lastUpdated);
   return {
     id: apiCard.id,
     tcgplayerId: tpid,
@@ -784,57 +757,58 @@ function mapCard(apiCard, game) {
     game, era,
     e: GAME_EMOJI[game] || '🃏',
     name: apiCard.name,
-    set: setName,
+    set: apiCard.set_name || apiCard.set || '',
+    setId: apiCard.set || '',
     num: apiCard.number && apiCard.number !== 'N/A' ? apiCard.number : '—',
+    rarity: apiCard.rarity || '',
     raw,
-    // p7/p8/p9 all start on the era-calibrated estimate and get overwritten with real
-    // prices (and pXLive flipped true) if applyGradedPriceSnapshot finds a live JustTCG
-    // listing for this card. p10 has no live source at all — always the model estimate.
+    // p7/p8/p9 start on the era estimate and are overwritten (pXLive = true) when the daily
+    // graded snapshot has a live JustTCG price for this card. p10 is always the estimate.
     p7: est.p7, p8: est.p8, p9: est.p9, p10: est.p10,
     p7Live: false, p8Live: false, p9Live: false,
-    // Kept alongside the live-overwritable p7/p8/p9 above so applyGradedPriceSnapshot can
-    // fall back to these (internally consistent by construction — see EST) if the live
-    // JustTCG data it applies turns out to be non-monotonic (see gradeAnomaly there).
     estP7: est.p7, estP8: est.p8, estP9: est.p9,
     gradeAnomaly: false,
-    gem: null,
-    // JustTCG returns priceChange30d as a percentage; normalize to decimal. Kept as `null`
-    // (not coerced to 0) when JustTCG has no value — the old `|| 0` fallback made "no data"
-    // indistinguishable from "confirmed flat 0% price change", which silently treated every
-    // thinly-traded card (44% of the live catalog) as if its price hadn't moved at all,
-    // dragging its Tome Score down along with genuinely flat cards. Downstream, null mom
-    // renders as "—" instead of "+0%" and scores as neutral instead of "no momentum".
+    // priceChange30d is a percentage; kept null (not 0) when JustTCG has no value.
     mom: (nm.priceChange30d != null && nm.priceChange30d !== '' && !isNaN(parseFloat(nm.priceChange30d)))
       ? parseFloat(nm.priceChange30d) / 100 : null,
-    mom7: (parseFloat(nm.priceChange7d) || 0) / 100,
     chgCount30d: nm.priceChangesCount30d || 0,
     printing: nm.printing || 'Normal',
-    h7: (nm.priceHistory || []).map(pt => pt.p),          // 7d daily closes
+    h7: (nm.priceHistory || []).map(pt => pt.p),
+    lastChange: lc.label, repriced: lc.sortKey, repricedDays: lc.days,
+    updatedAt: isFinite(upd) && upd > 0 ? (upd > 1e12 ? upd : upd * 1000) : null,
     min90: parseFloat(nm.minPrice90d) || null,
     max90: parseFloat(nm.maxPrice90d) || null,
     avg90: parseFloat(nm.avgPrice90d) || null,
   };
 }
 
-let CARDS = [];
+// Derived, display-only fields. Re-run after the graded snapshot lands.
+function enrich(c) {
+  // A change inside the 7-day history counts, even if JustTCG's 30-day counter hasn't caught up.
+  if (c.repricedDays != null && c.repricedDays <= 30 && !c.chgCount30d) c.chgCount30d = 1;
+  c.premium = (c.p9Live && c.raw > 0) ? c.p9 / c.raw : null;
+  c.absMom = c.mom == null ? null : Math.abs(c.mom);
+  c.activity = c.chgCount30d >= ACTIVE_MIN ? 'Active' : c.chgCount30d > 0 ? 'Quiet' : 'None';
+  c.confidence = (c.p9Live && c.chgCount30d >= ACTIVE_MIN) ? 'High' : (!c.p9Live && c.chgCount30d === 0) ? 'Thin' : 'Some';
+  c.tier = feeForCard(c);
+  return c;
+}
 
-// Per-game page caps sized to each game's $10+ universe (2,900 cards total).
-// Each cap is split across two passes: a cheapest-first pass and a priciest-first pass.
-// Why: under the current crack-profit model, crack economics get *worse* as raw price
-// rises (the estimated slab value scales faster than the cracked resale value), so the
-// cards most likely to show real crack profit sit at the low end of the $10+ universe —
-// exactly the cards a price-desc-only fetch would leave out of the 2,900-card cap.
-// The desc pass is kept to preserve Grade/Hold discovery, which favors higher-priced cards.
+let CARDS = [];
+let DATA = [];
+
+// Per-game page caps sized to each game's $10+ universe. Each cap is split between a
+// cheapest-first and a priciest-first pass so both ends of the price range are covered.
 const PAGE_CAP = { 'Pokemon': 20, 'Lorcana': 4, 'One Piece': 5 };
-const ASC_SHARE = 0.5;   // portion of each game's cap spent on the cheapest-first pass
+const ASC_SHARE = 0.5;
 const UNIVERSE_FLOOR = 10;
 
 async function fetchPage(g, offset, order) {
   const res = await proxyFetch(
     `${WORKER_URL}/cards?game=${encodeURIComponent(GAME_SLUGS[g] || g)}` +
-    `&condition=${encodeURIComponent('Near Mint')}` +    // server-side: singles only, no sealed
+    `&condition=${encodeURIComponent('Near Mint')}` +
     `&orderBy=price&order=${order}&limit=${PER_GAME_LIMIT}&offset=${offset}` +
-    `&include_price_history=true`                         // 7d daily points for sparklines
+    `&include_price_history=true`
   );
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));
@@ -845,7 +819,7 @@ async function fetchPage(g, offset, order) {
 }
 
 async function loadLiveData() {
-  await ensurePokemonSetEras();   // needed before any Pokemon card is classified below
+  await ensurePokemonSetEras();
   const games = ['Pokemon', 'Lorcana', 'One Piece'];
   const results = await Promise.allSettled(games.map(async g => {
     const cap = PAGE_CAP[g] || 3;
@@ -854,24 +828,20 @@ async function loadLiveData() {
     const seen = new Set();
     const out = [];
     const add = list => { for (const c of list) if (!seen.has(c.id)) { seen.add(c.id); out.push(c); } };
-
-    // Cheapest-first: best available crack-profit candidates.
     for (let i = 0; i < ascPages; i++) {
       const page = await fetchPage(g, i * PER_GAME_LIMIT, 'asc');
       add(page);
-      if (!page.length) break;                                  // API exhausted
+      if (!page.length) break;
     }
-    // Priciest-first: best available grade/hold candidates (unchanged behavior).
     for (let i = 0; i < descPages; i++) {
       const page = await fetchPage(g, i * PER_GAME_LIMIT, 'desc');
-      if (!page.length) break;                                  // API exhausted
+      if (!page.length) break;
       const cheapest = Math.min(...page.map(c => c.raw));
       add(page);
-      if (cheapest < UNIVERSE_FLOOR) break;                     // below the $10+ universe
+      if (cheapest < UNIVERSE_FLOOR) break;
     }
     return out;
   }));
-
   const cards = [];
   const errors = [];
   results.forEach((r, i) => {
@@ -966,10 +936,10 @@ async function applyGradedPriceSnapshot(cards) {
       // Sanity check: a higher PSA grade should never price below a lower one. Live JustTCG
       // graded data occasionally violates this (thin-market listings, a single stale outlier
       // quote, etc. — observed on ~0.4% of the catalog, e.g. one card showing p7=$11,500 vs.
-      // p9=$2,100), and feeding a contradiction like that into the score or crack-profit math
-      // would silently distort both. Rather than guess which of the three numbers is the bad
+      // p9=$2,100), and showing a contradiction like that as live data
+      // would mislead readers. Rather than guess which of the three numbers is the bad
       // one, revert the whole card to its internally-consistent era-calibrated estimate (see
-      // EST) and flag it, so the score stays trustworthy and the UI can tell the reader this
+      // EST) and flag it, so the UI can tell the reader this
       // card's live grading data looked inconsistent rather than presenting it as normal.
       if (c.p7 > c.p8 || c.p8 > c.p9) {
         c.gradeAnomaly = true;
@@ -983,198 +953,7 @@ async function applyGradedPriceSnapshot(cards) {
   }
 }
 
-// ═══ SCORING ═══════════════════════════════════════════════════════════════════
-// Piecewise-linear interpolation between anchor points (clamped at the ends), used
-// in place of hard tiers. Hard tiers meant any two cards landing in the same bucket
-// were mathematically identical no matter how different their real numbers were —
-// e.g. every vintage card scored the exact same "value" factor, and cards at +21%
-// vs. +127% momentum scored the exact same "momentum" factor. Interpolating between
-// the same anchor points keeps the original design's intent but lets nearby inputs
-// produce nearby (not identical) scores.
-function lerp(x, pts) {
-  if (x <= pts[0][0]) return pts[0][1];
-  const last = pts[pts.length - 1];
-  if (x >= last[0]) return last[1];
-  for (let i = 0; i < pts.length - 1; i++) {
-    const [x0, y0] = pts[i], [x1, y1] = pts[i + 1];
-    if (x <= x1) return y0 + (y1 - y0) * (x - x0) / (x1 - x0);
-  }
-  return last[1];
-}
-// Value factor: dollar upside from grading (PSA10 est. x sale rate − raw − fee) —
-// NOT the raw/PSA10 ratio the v3 formula used. That ratio is a flat per-era constant
-// in the current estimation model (every vintage card is exactly 7.0x, every modern
-// card exactly 5.5x — see EST above), so it carried zero real information about any
-// individual card despite being 40% of the score's weight. Dollar upside scales with
-// raw price, so it actually varies card-to-card.
-// Log-spaced above $0 — real grading upside spans over two orders of magnitude in this
-// catalog (roughly $50 for a cheap modern card to $60k+ for the rarest vintage slabs), and
-// a linear scale either compresses the common range to nothing or clips the whole high end
-// to an identical ceiling. Logging the input keeps differentiation at both ends.
-// v5 (2026-09-21): replaces the dollar-profit value factor with one driven by realized
-// % ROI (typicalROI), and recalibrates all three curves' anchors against this catalog's
-// actual price/ROI/momentum distribution instead of round abstract numbers. v4's dollar-
-// based tsValue and this same tsEnt structurally fought each other -- a card needs a HIGH
-// raw price to post big dollar grading profit, but tsEnt scores LOW raw price -- so no
-// real card could ever max both, and the verified max Tome Score across the live 1,400-
-// card catalog was 68.9, with zero cards ever reaching 75+ regardless of true quality.
-// ROI (a %, not a $) has no such structural conflict with entry price.
-// Anchors below are calibrated against this catalog's real percentiles as measured
-// 2026-09-21 (median typicalROI -2.5%, p90 23.6%, p99 29.5%, max 134.5%; median raw
-// price $300, p75 $600, p90 $1,144) rather than invented round numbers -- re-check these
-// periodically (recommend quarterly) as the real distribution drifts, or the same
-// unreachable-ceiling problem will quietly return.
-const tsValueROI = roi => roi == null
-  ? 20
-  : lerp(roi, [[-50,5],[0,20],[12,35],[24,55],[30,68],[50,80],[80,92],[135,100]]);
-const tsMom   = m  => lerp(m,  [[-0.30,5],[-0.15,20],[-0.05,40],[0.05,60],[0.10,80],[0.25,100]]);
-const tsEnt   = p  => lerp(p,  [[0,100],[100,95],[200,80],[300,65],[600,45],[1150,25],[3000,10],[10000,2]]);
 
-function compute(r) {
-  // Cracked card sells at full NM raw price, net of the sale rate — see the CRACK_BASIS
-  // comment above for why there's no separate condition haircut here.
-  const cv = r.raw * SALE_RATE;
-  const crackP9 = parseFloat((cv - r.p9).toFixed(2));
-  const crackP8 = parseFloat((cv - r.p8).toFixed(2));
-  // p7 now always has a value (real or era-calibrated estimate — see EST above), same as
-  // p8/p9, so this needs no separate null-handling anymore.
-  const crackP7 = parseFloat((cv - r.p7).toFixed(2));
-
-  // Grade profit at three outcomes, not one: PSA 8 (floor — worst realistic grade), PSA 9
-  // (typical — the middle, most-common outcome), PSA 10 (ceiling — best case). Same raw cost,
-  // fee, and sale rate throughout; only the returned grade differs. A raw card doesn't always
-  // come back a 10 — showing only the PSA 10 number (the old, single "Grade Profit" figure)
-  // overstated every card's realistic upside. Signal-gating and the Tome Score value factor
-  // below use the PSA 9 "typical" figure, not the PSA 10 ceiling.
-  // Fee is per-card in 'auto' mode (each card pays whatever real PSA tier its declared
-  // value requires — see feeForCard above) or a single fixed override when a manual tier
-  // button is active. appliedFeeTier is kept on the row so the UI can show which tier
-  // actually applied, not just the resulting dollar figure.
-  const appliedFeeTier = PSA_FEE_MODE === 'auto' ? feeForCard(r) : null;
-  const feeUsed = appliedFeeTier ? appliedFeeTier.fee : PSA_FEE_MODE;
-  const gradeProfitFloor   = parseFloat(((r.p8  * SALE_RATE) - r.raw - feeUsed).toFixed(2));
-  const gradeProfitTypical = parseFloat(((r.p9  * SALE_RATE) - r.raw - feeUsed).toFixed(2));
-  const gradeProfit        = parseFloat(((r.p10 * SALE_RATE) - r.raw - feeUsed).toFixed(2)); // ceiling / best case (PSA 10)
-  const gradeROI     = r.raw > 0 ? parseFloat((gradeProfit / r.raw * 100).toFixed(1))        : null; // "Max Grade ROI" — PSA 10 ceiling
-  const typicalROI   = r.raw > 0 ? parseFloat((gradeProfitTypical / r.raw * 100).toFixed(1)) : null;
-  const mult = r.p10 / r.raw;
-
-  // Three-factor Tome Score (v4): PSA 10 pop scoring removed entirely (population data
-  // isn't real yet, so it only ever contributed a fixed, non-discriminating value — which
-  // silently capped every card's ceiling well under the "Hold" threshold). Its weight is
-  // redistributed proportionally across the three factors that actually vary card-to-card.
-  // v4 also swaps the "value" factor from the raw/PSA10 ratio (a flat per-era constant,
-  // see tsValue above) to dollar grading upside, and all three factors are now continuous
-  // (lerp) instead of hard tiers, so cards with different underlying numbers don't collapse
-  // onto identical scores. Velocity remains excluded until a real sales-data source (eBay
-  // API) is integrated.
-  // Rounded to one decimal, not a whole integer — with the old hard-tier formula a decimal
-  // would never show anything but ".0" (every tier value was a multiple of 5 combined with
-  // 0.4/0.4/0.2 weights, so the weighted sum was mathematically guaranteed to be a whole
-  // number). The continuous formula actually produces fractional scores now, so keeping the
-  // decimal is what lets otherwise-close cards still show as distinguishable.
-  // Momentum is scored neutral (50 — the midpoint of tsMom's 5–100 range) when JustTCG has
-  // no 30-day figure at all, rather than running r.mom (now `null`, not a fake 0) through
-  // tsMom. That keeps "unknown" from ever being scored as either a confirmed win or loss,
-  // and decouples its treatment from wherever tsMom's own curve happens to sit at x=0 —
-  // which will drift as that curve gets retuned, but "no data = neutral" shouldn't.
-  // Volume-discounted: a 30d % change backed by only 0-1 recorded price-change events is
-  // frequently a single stale data point still sitting inside JustTCG's rolling 30-day
-  // window, not real current momentum — e.g. a card whose price hasn't moved all week can
-  // still show a huge "30d change" from one old jump 29 days ago, permanently pinning a
-  // high momentum score (and Tome Score) on an illiquid card until that one event finally
-  // ages out. Blend the momentum score toward neutral (50) in proportion to how few
-  // price-change events actually back it — full trust at MOM_VOLUME_CONFIDENCE_FLOOR+
-  // events, scaling linearly down to fully neutral at 0 events (matching the r.mom==null
-  // case below). This doesn't discard real momentum, it just stops one old data point from
-  // being treated with the same confidence as a run of recent, actively-traded price moves.
-  // tsValue now runs on gradeProfitTypical (PSA 9), not the PSA 10 ceiling — same reasoning
-  // as the signal fix below: the ceiling doesn't discriminate (it's positive for virtually
-  // every card), so it wasn't telling the score anything real about which cards are actually
-  // worth short-term attention.
-  const MOM_VOLUME_CONFIDENCE_FLOOR = 4;
-  const momConfidence = Math.min(1, (r.chgCount30d || 0) / MOM_VOLUME_CONFIDENCE_FLOOR);
-  const momScore = r.mom == null ? 50 : 50 + (tsMom(r.mom) - 50) * momConfidence;
-  const tomeScore = Math.round((
-    tsValueROI(typicalROI) * 0.40 +
-    momScore * 0.40 +
-    tsEnt(r.raw) * 0.20
-  ) * 10) / 10;
-
-  // Column display follows the selected crack basis (must precede signal logic).
-  // crackP7/P8/P9 all always have a value now (real or estimate), so dispCrack is never
-  // null on account of missing p7 data specifically anymore. This stays purely a display
-  // convenience driven by the Crack vs. toggle -- it is NOT what gates the "Crack & Flip"
-  // signal or the crack-count stats anymore (see crackEval below).
-  const dispCrack = CRACK_BASIS==='9' ? crackP9 : CRACK_BASIS==='7' ? crackP7 : crackP8;
-  const dispFrom  = CRACK_BASIS==='9' ? '9' : CRACK_BASIS==='7' ? '7' : '8';
-
-  // Real-data-only crack evaluation (2026-09-21). The era-calibrated estimate multipliers
-  // (see EST above) always set every graded tier ABOVE raw price (modern 0.95x-1.7x-5.5x,
-  // vintage 1.10x-2.1x-7.0x) -- normal grading economics, but it means an estimate-only
-  // card can mathematically never show a positive crack profit on ANY basis, regardless of
-  // the real market. Defaulting the signal to a fixed PSA 8 basis compounded this: checked
-  // against live JustTCG data across the whole catalog, PSA 8 and PSA 9 showed zero real
-  // crack opportunities out of 21 and 24 live-priced cards respectively, while PSA 7 -- a
-  // mediocre grade that often sells AT OR BELOW raw, since locking in a so-so grade forever
-  // is worse than staying raw and keeping the option to grade higher -- showed 10 real
-  // opportunities out of just 20 live-priced cards (a 50% hit rate). A fixed-basis, estimate-
-  // inclusive check was structurally guaranteed to report ~0 cracks catalog-wide no matter
-  // what the real market was doing.
-  // crackEligible/crackEval below check every PSA tier this specific card has REAL (live)
-  // pricing for, and take the best (highest) real profit found -- never falls back to an
-  // estimate. crackEligible=false means "no live grading data at all for this card," which
-  // is a distinct, honest state from "checked and it's not profitable," and should read as
-  // such in the UI rather than silently defaulting to a guaranteed-negative number.
-  const liveCrackTiers = [];
-  if (r.p7Live) liveCrackTiers.push({ tier: '7', profit: crackP7 });
-  if (r.p8Live) liveCrackTiers.push({ tier: '8', profit: crackP8 });
-  if (r.p9Live) liveCrackTiers.push({ tier: '9', profit: crackP9 });
-  const crackEligible = liveCrackTiers.length > 0;
-  const bestLiveCrack = crackEligible
-    ? liveCrackTiers.reduce((best, t) => t.profit > best.profit ? t : best)
-    : null;
-  const crackEval = bestLiveCrack ? bestLiveCrack.profit : null;
-  const crackEvalTier = bestLiveCrack ? bestLiveCrack.tier : null;
-
-  // Signal chain (fixed). The old chain gated "Grade Raw" on gradeProfit > 0 using the PSA 10
-  // ceiling — which is positive for essentially every card in the catalog (every era estimate
-  // multiplies raw price well past breakeven, min observed ROI was +307%), so Grade Raw fired
-  // on 100% of cards and Hold/Accumulate were mathematically unreachable no matter what a
-  // card's Tome Score was. Gating now runs on the PSA 9 "typical" ROI, with a minimum-ROI
-  // floor (GRADE_ROI_THRESHOLD) so "Grade Raw" means "clears a real, chosen bar" rather than
-  // "isn't negative." Cards that don't clear it fall through to be evaluated by Tome Score
-  // instead, which is what makes the score-based tiers below reachable again.
-  // "Crack & Flip" now gates on crackEval (real live data only), not dispCrack (which can be
-  // an era estimate) -- see the crackEval comment above for why that distinction matters.
-  let signal = 'Skip';
-  if (crackEval != null && crackEval > 0) signal = 'Crack & Flip';
-  else if (typicalROI != null && typicalROI >= GRADE_ROI_THRESHOLD) signal = 'Grade Raw';
-  else if (tomeScore >= 75) signal = 'Strong Score';
-  else if (tomeScore >= 55) signal = 'Watch';
-
-  // Data confidence: how much of the Tome Score is standing on real, live, actively-traded
-  // data vs. era-calibrated estimates and a thin (or zero) 30-day trading history. Two cards
-  // can land on the identical score for very different reasons — one backed by real graded
-  // sales and a busy price history, one backed by estimates and a single stale data point —
-  // and nothing else in the UI distinguishes them. High: live PSA 9 (the score's own value
-  // basis) AND enough 30d volume for full momentum confidence (matches MOM_VOLUME_CONFIDENCE_FLOOR
-  // above). Thin: no live grading at all AND effectively no momentum data. Some: everything
-  // in between.
-  const hasLiveGrade = r.p9Live;
-  const hasVolume = (r.chgCount30d || 0) >= MOM_VOLUME_CONFIDENCE_FLOOR;
-  let confidence = 'Some';
-  if (hasLiveGrade && hasVolume) confidence = 'High';
-  else if (!hasLiveGrade && !hasVolume) confidence = 'Thin';
-
-  return {...r, crackP7, crackP8, crackP9, dispCrack, dispFrom,
-          crackEligible, crackEval, crackEvalTier,
-          gradeProfitFloor, gradeProfitTypical, gradeProfit, gradeROI, typicalROI,
-          feeUsed, feeTierName: appliedFeeTier ? appliedFeeTier.name : null,
-          mult:parseFloat(mult.toFixed(1)), tomeScore, signal, confidence};
-}
-
-// ═══ STATE ═════════════════════════════════════════════════════════════════════
 let WATCHLIST = new Set(JSON.parse(localStorage.getItem('tomeWatchlist') || '[]'));
 // ── My Cards cloud sync ──────────────────────────────────────────────────────
 // With a subscription id the list lives on the Worker (GET/PUT /mycards) keyed to
@@ -1206,20 +985,20 @@ function scheduleWatchPush() {
   clearTimeout(WATCH_SYNC.timer);
   WATCH_SYNC.timer = setTimeout(pushWatchlist, 800);
 }
+
+// ═══ MY CARDS: sync, price watch, since your last visit ═══════════════════════
 async function syncWatchlist() {
-  if (!SUB_ID) { setWatchSyncState('local'); return; }
   try {
+    if (!SUB_ID) { setWatchSyncState('local'); return; }
     const res = await proxyFetch(`${WORKER_URL}/mycards`);
     if (!res.ok) { setWatchSyncState('local'); return; }
     const body = await res.json();
     if (!body || body.sync !== true) { setWatchSyncState('local'); return; }
     WATCH_SYNC.enabled = true;
     WATCH_SYNC.seen = (body.seen && typeof body.seen === 'object') ? body.seen : {};
-    WATCH_SYNC.seenLoaded = true;
     const remote = new Set(Array.isArray(body.cards) ? body.cards : []);
-    // First sync on this device: union, so cards starred before sync existed are kept.
-    // Every later load: the server copy wins, so a card removed on another device
-    // does not come back from this device's stale offline copy.
+    // First sync on this device: union, so cards starred before sync are kept. Later
+    // loads: the server copy wins, so a card removed elsewhere does not come back.
     let firstSync = true;
     try { firstSync = localStorage.getItem('tome_synced_sid') !== SUB_ID; } catch (e) {}
     const before = [...WATCHLIST].sort().join(',');
@@ -1229,22 +1008,28 @@ async function syncWatchlist() {
     try { localStorage.setItem('tome_synced_sid', SUB_ID); } catch (e) {}
     if ([...WATCHLIST].sort().join(',') !== before) render();
     if ([...WATCHLIST].some(id => !remote.has(id))) await pushWatchlist(); else setWatchSyncState('synced');
-    maybeShowChanges();
   } catch (e) { setWatchSyncState('local'); }
+  finally { WATCH_READY = true; maybeShowChanges(); }
 }
-// ── Since your last visit ────────────────────────────────────────────────────
-// The server keeps, per starred card, what the subscriber last saw (price, Tome
-// Score, signal, whether PSA data was live). On load, once both the baseline and
-// the graded snapshot are in, the current table is diffed against it and the
-// differences are shown in one dismissible strip; then the new baseline is written.
-// This is the in-dashboard half of alerts; an email digest can reuse the same diff.
-const CHANGE_PRICE_PCT = 0.10;     // price moved at least 10%
-const SCORE_BANDS = [55, 75];      // Watch / Strong Score thresholds
-let CHANGES_SHOWN = false;
-const scoreBand = (sc) => sc == null ? 0 : sc >= 75 ? 2 : sc >= 55 ? 1 : 0;
-function snapshotOf(c) {
-  return { price: c.raw, score: c.tomeScore, signal: c.signal, live: !!c.p9Live, at: new Date().toISOString().slice(0, 10) };
+
+// Price watch: per starred card, the size of raw-price move (since the last visit) that
+// gets called out in the "since your last visit" note. 10% unless the reader picks another
+// level. It is a notice about a price change, not a suggestion to act on it.
+const WATCH_LEVELS = [0.10, 0.20, 0.30, 0];
+let PRICE_WATCH = (() => { try { return JSON.parse(localStorage.getItem('tomePriceWatch') || '{}') || {}; } catch (e) { return {}; } })();
+const watchLevel = id => (PRICE_WATCH[id] === undefined ? 0.10 : PRICE_WATCH[id]);
+function setWatchLevel(id, v) {
+  PRICE_WATCH[id] = v;
+  try { localStorage.setItem('tomePriceWatch', JSON.stringify(PRICE_WATCH)); } catch (e) {}
 }
+const levelLabel = v => v ? Math.round(v * 100) + '%' : 'Off';
+
+let WATCH_READY = false, GRADED_APPLIED = false, CHANGES_SHOWN = false;
+function readLocalSeen() { try { return JSON.parse(localStorage.getItem('tomeSeenLocal') || '{}') || {}; } catch (e) { return {}; } }
+function saveLocalSeen(s) { try { localStorage.setItem('tomeSeenLocal', JSON.stringify(s)); } catch (e) {} }
+const todayYmd = () => new Date().toISOString().slice(0, 10);
+const snapshotOf = c => ({ price: c.raw, live: !!c.p9Live, at: todayYmd() });
+
 function diffSinceLastVisit(seen) {
   const byId = DATA.reduce((m, c) => (m[c.id] = c, m), {});
   const out = [];
@@ -1254,16 +1039,12 @@ function diffSinceLastVisit(seen) {
     if (!c || !was) continue;
     baselineCount++;
     const notes = [];
-    if (Number.isFinite(was.price) && was.price > 0 && c.raw > 0) {
+    const level = watchLevel(id);
+    if (level && Number.isFinite(was.price) && was.price > 0 && c.raw > 0) {
       const pct = (c.raw - was.price) / was.price;
-      if (Math.abs(pct) >= CHANGE_PRICE_PCT) notes.push({ kind: pct > 0 ? 'up' : 'down', text: (pct > 0 ? '+' : '') + Math.round(pct * 100) + '% raw (' + f$(was.price) + ' → ' + f$(c.raw) + ')' });
+      if (Math.abs(pct) >= level) notes.push({ kind: pct > 0 ? 'up' : 'down', text: (pct > 0 ? '+' : '') + Math.round(pct * 100) + '% raw (' + f$(was.price) + ' → ' + f$(c.raw) + ')' });
     }
-    if (Number.isFinite(was.score) && c.tomeScore != null && scoreBand(c.tomeScore) !== scoreBand(was.score)) {
-      const up = scoreBand(c.tomeScore) > scoreBand(was.score);
-      notes.push({ kind: up ? 'up' : 'down', text: 'Tome Score ' + was.score + ' → ' + c.tomeScore + (up ? ' (crossed into ' : ' (dropped out of ') + (up ? (scoreBand(c.tomeScore) === 2 ? 'Strong Score' : 'Watch') : (scoreBand(was.score) === 2 ? 'Strong Score' : 'Watch')) + ')' });
-    }
-    if (was.signal && c.signal && was.signal !== c.signal) notes.push({ kind: c.signal === 'Skip' ? 'down' : 'flag', text: 'signal ' + was.signal + ' → ' + c.signal });
-    if (was.live === false && c.p9Live) notes.push({ kind: 'flag', text: 'live PSA 9 price now available (' + f$(c.p9) + ')' });
+    if (was.live === false && c.p9Live) notes.push({ kind: 'flag', text: 'a live PSA 9 price is now available (' + f$(c.p9) + ')' });
     if (notes.length) out.push({ id, name: c.name, set: c.set, notes });
   }
   return { changes: out, baselineCount };
@@ -1272,16 +1053,16 @@ function renderChangesStrip(result, sinceDay) {
   const host = document.querySelector('.pg-hd');
   if (!host) return;
   const old = document.getElementById('sinceLast'); if (old) old.remove();
+  if (!result.baselineCount) return;   // nothing to compare yet
   const el = document.createElement('div');
   el.id = 'sinceLast'; el.className = 'since-last';
   const when = sinceDay ? ' since ' + fmtDay(sinceDay) : ' since your last visit';
   if (!result.changes.length) {
-    if (!result.baselineCount) return;   // first sync: nothing to compare yet, stay quiet
-    el.innerHTML = '<span class="sl-title">My Cards' + when + ':</span> no moves of 10% or more, no score band or signal changes. <button class="sl-close" title="Dismiss">×</button>';
+    el.innerHTML = '<span class="sl-title">My Cards' + when + ':</span> no price moves past your watch levels. <button class="sl-close" title="Dismiss">×</button>';
   } else {
     const items = result.changes.slice(0, 8).map(ch =>
-      '<li><a href="#" class="sl-card" data-open="' + ch.id + '">' + ch.name + '</a>' + (ch.set ? ' <span class="sl-set">' + ch.set + '</span>' : '') + ': ' +
-      ch.notes.map(nn => '<span class="sl-' + nn.kind + '">' + nn.text + '</span>').join('; ') + '</li>').join('');
+      '<li><a href="#" class="sl-card" data-open="' + esc(ch.id) + '">' + esc(ch.name) + '</a>' + (ch.set ? ' <span class="sl-set">' + esc(ch.set) + '</span>' : '') + ': ' +
+      ch.notes.map(nn => '<span class="sl-' + nn.kind + '">' + esc(nn.text) + '</span>').join('; ') + '</li>').join('');
     const more = result.changes.length > 8 ? '<li class="sl-more">and ' + (result.changes.length - 8) + ' more of your cards changed</li>' : '';
     el.innerHTML = '<span class="sl-title">My Cards' + when + ' (' + result.changes.length + ' of ' + result.baselineCount + ' changed)</span><ul>' + items + more + '</ul><button class="sl-close" title="Dismiss">×</button>';
   }
@@ -1290,414 +1071,339 @@ function renderChangesStrip(result, sinceDay) {
   host.after(el);
 }
 async function maybeShowChanges() {
-  if (CHANGES_SHOWN || !WATCH_SYNC.enabled || !WATCH_SYNC.seenLoaded || !GRADED_APPLIED) return;
+  if (CHANGES_SHOWN || !WATCH_READY || !GRADED_APPLIED || !DATA.length) return;
   CHANGES_SHOWN = true;
-  const seen = WATCH_SYNC.seen || {};
+  const seen = WATCH_SYNC.enabled ? (WATCH_SYNC.seen || {}) : readLocalSeen();
   const sinceDay = Object.values(seen).map(v => v && v.at).filter(Boolean).sort().pop() || null;
   try { renderChangesStrip(diffSinceLastVisit(seen), sinceDay); } catch (e) { console.warn('since-last-visit diff failed', e); }
-  // Write the new baseline for every starred card that is in the table.
   const byId = DATA.reduce((m, c) => (m[c.id] = c, m), {});
   const next = {};
-  for (const id of WATCHLIST) if (byId[id]) next[id] = snapshotOf(byId[id]);
-  WATCH_SYNC.seen = next;
-  try {
-    await proxyFetch(`${WORKER_URL}/mycards`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cards: [...WATCHLIST], seen: next }) });
-  } catch (e) {}
+  for (const id of WATCHLIST) next[id] = byId[id] ? snapshotOf(byId[id]) : seen[id];
+  saveLocalSeen(next);
+  if (WATCH_SYNC.enabled) {
+    WATCH_SYNC.seen = next;
+    try { await proxyFetch(`${WORKER_URL}/mycards`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ cards: [...WATCHLIST], seen: next }) }); } catch (e) {}
+  }
 }
-let GRADED_APPLIED = false;
 function toggleWatch(id) {
   const adding = !WATCHLIST.has(id);
   adding ? WATCHLIST.add(id) : WATCHLIST.delete(id);
+  const c = DATA.find(x => x.id === id);
+  const local = readLocalSeen();
+  if (adding && c) local[id] = snapshotOf(c); else delete local[id];
+  saveLocalSeen(local);
   if (WATCH_SYNC.seen) {
-    if (adding) { const c = DATA.find(x => x.id === id); if (c) WATCH_SYNC.seen[id] = snapshotOf(c); }
+    if (adding && c) WATCH_SYNC.seen[id] = snapshotOf(c);
     else delete WATCH_SYNC.seen[id];
   }
   saveWatchLocal();
   scheduleWatchPush();
   render();
 }
-let watchOnly = false;
 
-let DATA = CARDS.map(compute);
-let gameF='', eraF='', setF='', sigF='', searchF='', minPrice=25, maxPrice=null;
-let sortCol='tomeScore', sortDir=-1, activePreset='holds';
-let pageSize = 25, currentPage = 1;   // pageSize is a number, or 'all'
-
-const PRESETS = {
-  holds:  {col:'tomeScore',   dir:-1, sig:''},
-  cracks: {col:'dispCrack',   dir:-1, sig:''},
-  grades: {col:'gradeROI',    dir:-1, sig:''},
-  movers: {col:'mom',         dir:-1, sig:''},
-};
-
-// Rebuilds the "Set" dropdown to only offer sets that actually exist within the
-// currently-active Game/Era filters, so picking "Pokémon" doesn't leave 200+ Lorcana
-// and One Piece sets cluttering the list. When no single game is selected, sets are
-// grouped under a per-game <optgroup> label so "Aquapolis" vs. "Fabled" vs. "Emperors
-// in the New World" is unambiguous at a glance instead of one flat undifferentiated list.
-function rebuildSetFilter() {
-  const sel = document.getElementById('setFilter');
-  const prevValue = setF;
-  const inScope = CARDS.filter(c => (!gameF || c.game === gameF) && (!eraF || c.era === eraF));
-
-  sel.innerHTML = '<option value="">All Sets</option>';
-
-  if (gameF) {
-    // Single game already selected — a flat list is unambiguous on its own.
-    [...new Set(inScope.map(c => c.set))].sort().forEach(s => {
-      const o = document.createElement('option'); o.value = s; o.textContent = s;
-      sel.appendChild(o);
-    });
-  } else {
-    // Multiple games in scope — group by game so identical-looking set names
-    // (or just a long undifferentiated list) don't get confusing.
-    const byGame = {};
-    inScope.forEach(c => { (byGame[c.game] ||= new Set()).add(c.set); });
-    Object.keys(byGame).sort().forEach(g => {
-      const grp = document.createElement('optgroup');
-      grp.label = `${GAME_EMOJI[g] || ''} ${g}`.trim();
-      [...byGame[g]].sort().forEach(s => {
-        const o = document.createElement('option'); o.value = s; o.textContent = s;
-        grp.appendChild(o);
-      });
-      sel.appendChild(grp);
-    });
-  }
-
-  // A set that's no longer valid under the new Game/Era scope (e.g. switching from
-  // "All Games" to "Pokémon" while a Lorcana set was selected) gets cleared rather
-  // than silently left selected-but-invisible.
-  const stillValid = [...sel.options].some(o => o.value === prevValue);
-  sel.value = stillValid ? prevValue : '';
-  setF = sel.value;
-}
-
-// ═══ FILTER / SORT ═════════════════════════════════════════════════════════════
-function getFiltered() {
-  return DATA.filter(c => {
-    if (watchOnly && !WATCHLIST.has(c.id)) return false;
-    if (c.raw < minPrice) return false;
-    if (maxPrice != null && c.raw > maxPrice) return false;
-    if (gameF && c.game !== gameF) return false;
-    if (eraF && c.era !== eraF) return false;
-    if (setF && c.set !== setF) return false;
-    if (sigF && c.signal !== sigF) return false;
-    if (searchF) {
-      const q = searchF.toLowerCase();
-      if (!c.name.toLowerCase().includes(q) && !c.set.toLowerCase().includes(q) && !c.num.toLowerCase().includes(q)) return false;
+// ── Set Tracker → My Cards ──────────────────────────────────────────────────────
+// The Set Tracker saves each checklist in this browser as tome_cl:<game>:<setId> →
+// {owned: {<card number>: [printings]}}. Same origin, so it can be read here. Owned cards
+// that Raw & Graded tracks (priced $10+) are starred; the rest are counted and skipped.
+const normNum = n => String(n || '').split('/')[0].trim().toLowerCase().replace(/^0+(?=\d)/, '');
+function ownedFromSetTracker() {
+  const owned = [];
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.startsWith('tome_cl:')) continue;
+      const parts = k.split(':');
+      if (parts.length < 3) continue;
+      const setId = parts.slice(2).join(':');
+      let rec = null;
+      try { rec = JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) {}
+      if (!rec || !rec.owned) continue;
+      for (const [n, prints] of Object.entries(rec.owned)) {
+        if (Array.isArray(prints) && prints.length) owned.push({ setId, n });
+      }
     }
-    return true;
-  });
+  } catch (e) {}
+  return owned;
 }
-const getSorted = a => [...a].sort((x,y) => {
-  const av=x[sortCol], bv=y[sortCol];
-  return typeof av==='string' ? sortDir*av.localeCompare(bv) : sortDir*(av-bv);
-});
-
-// ═══ RENDER ════════════════════════════════════════════════════════════════════
-function sparkline(h) {
-  if (!h || h.length < 2) return '<span style="color:var(--text-3);font-size:10px">—</span>';
-  const w=64, ht=20, min=Math.min(...h), max=Math.max(...h), range=max-min || 1;
-  const pts = h.map((v,i)=>`${(i/(h.length-1)*w).toFixed(1)},${(ht-2-((v-min)/range)*(ht-4)).toFixed(1)}`).join(' ');
-  const up = h[h.length-1] >= h[0];
-  return `<svg width="${w}" height="${ht}" style="display:block"><polyline points="${pts}" fill="none" stroke="${up?'var(--up)':'var(--dn)'}" stroke-width="1.5"/></svg>`;
+function importFromSetTracker() {
+  const owned = ownedFromSetTracker();
+  const idx = new Map();
+  for (const c of DATA) {
+    const k = c.setId + '|' + normNum(c.num);
+    if (!idx.has(k)) idx.set(k, []);
+    idx.get(k).push(c);
+  }
+  let matched = 0, added = 0;
+  const local = readLocalSeen();
+  for (const o of owned) {
+    const hits = idx.get(o.setId + '|' + normNum(o.n));
+    if (!hits) continue;
+    matched++;
+    for (const c of hits) if (!WATCHLIST.has(c.id)) {
+      WATCHLIST.add(c.id); added++;
+      local[c.id] = snapshotOf(c);
+      if (WATCH_SYNC.seen) WATCH_SYNC.seen[c.id] = snapshotOf(c);
+    }
+  }
+  saveLocalSeen(local);
+  saveWatchLocal();
+  scheduleWatchPush();
+  let msg;
+  if (!owned.length) msg = 'No Set Tracker checklists are saved in this browser yet. Tick the cards you own in the Set Tracker, then come back and add them here.';
+  else if (!matched) msg = `You have ${owned.length} cards ticked in the Set Tracker, but none of them are priced $10 or more, so none are tracked here.`;
+  else msg = `Added ${added} card${added === 1 ? '' : 's'} to My Cards. ${matched} of the ${owned.length} cards you own in the Set Tracker are tracked here; the others aren't in the tracked list, mostly because they're under $10.`;
+  IMPORT_MSG = msg;
+  render();
 }
+let IMPORT_MSG = '';
 
-const f$ = n => (n<0?'-$':'$') + Math.abs(n).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});
-// Capped display for 30d momentum: tsMom's own scoring curve already treats anything past
-// ±20% identically (see tsMom above), so a raw swing far beyond that — e.g. one thinly-traded
-// card that showed a +124,124% "30d change" off a single old data point — adds no scoring
-// information but reads as a glaring error to anyone skimming the table. Capping the *display*
-// at ±999% keeps the sign and magnitude tier legible without asserting false precision on a
-// number the score doesn't actually trust that granularly past 20% anyway.
-const fPct = n => n==null ? '—' : (n>=0?'+':'-')+Math.min(Math.abs(n*100),999).toFixed(0)+(Math.abs(n*100)>999?'%+':'%');
-// Grade-price cell: real JustTCG price when `live` is true, a "~"-prefixed fallback
-// estimate when not (era-calibrated multiplier — see EST). p7/p8/p9 always have one or
-// the other now; the null case is kept only as a defensive fallback, not an expected path.
+// ═══ FORMAT HELPERS ════════════════════════════════════════════════════════════
+const f$ = n => n == null ? '—' : (n < 0 ? '-$' : '$') + Math.abs(n).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+// 30-day change display capped at ±999% so one thin-market outlier doesn't read as an error.
+const fPct = n => n == null ? '—' : (n >= 0 ? '+' : '-') + Math.min(Math.abs(n * 100), 999).toFixed(0) + (Math.abs(n * 100) > 999 ? '%+' : '%');
+const momCls = n => n == null ? 'fl' : n > .05 ? 'up' : n < -.05 ? 'dn' : 'fl';
+const gameCls = g => g === 'Pokemon' ? 'gp' : g === 'Lorcana' ? 'gl' : 'go';
+const gameLabel = g => g === 'Pokemon' ? 'Pokémon' : g;
+const fPrem = p => p == null ? '—' : p.toFixed(1) + '×';
+const fDate = ms => ms ? new Date(ms).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '—';
+// PSA cell: live JustTCG price, or "~" plus the era estimate when there's no listing.
 const gCell = (n, live, title, stale) => {
   if (n == null) return '—';
   const txt = live ? f$(n) : '~' + f$(n);
   if (!title) return txt;
-  const t = title.replace(/"/g, '&quot;');
-  return '<span class="gcell' + (stale ? ' gcell-stale' : '') + '" title="' + t + '">' + txt + (stale ? '<sup class="gage">' + stale + 'd</sup>' : '') + '</span>';
+  return '<span class="gcell' + (stale ? ' gcell-stale' : '') + '" title="' + esc(title) + '">' + txt + (stale ? '<sup class="gage">' + stale + 'd</sup>' : '') + '</span>';
 };
-// Age marker shown only when live data is older than the refresh rotation.
 const gStale = (c, grade) => { if (!c['p' + grade + 'Live']) return 0; const d = daysSince(c.gradedAt); return d != null && d >= GRADED_STALE_DAYS ? d : 0; };
-const momCls = n => n==null ? 'fl' : n>.05?'up':n<-.05?'dn':'fl';
-// Plain-language explanation for the small confidence dot next to each Tome Score — see the
-// `confidence` field computed in compute() above for the exact High/Some/Thin thresholds.
 const confTip = tier => tier === 'High'
-  ? 'live PSA 9 pricing and enough 30-day trading volume to fully trust the momentum score.'
+  ? 'A live PSA 9 price and 4 or more raw price changes in the last 30 days.'
   : tier === 'Thin'
-  ? 'no live PSA 9 listing and little-to-no recorded trading volume — this score leans heavily on era-calibrated estimates.'
-  : 'partial live data — either the grading price or the trading volume behind this score is estimated rather than observed.';
-const pCls = n => n>0?'pos':'neg';
-const tsCls = s => s>=75?'ts-e':s>=55?'ts-s':s>=35?'ts-w':'ts-x';
-const gameCls = g => g==='Pokemon'?'gp':g==='Lorcana'?'gl':'go';
-const SIG = {
-  'Crack & Flip':{c:'s-crack',i:'🔨'},'Grade Raw':{c:'s-grade',i:'🎯'},
-  'Strong Score':{c:'s-hold',i:'🔥'},'Watch':{c:'s-accum',i:'👀'},'Skip':{c:'s-skip',i:'—'},
-};
+  ? 'No live PSA 9 price and no raw price change in 30 days, so the graded numbers are estimates and the raw price may be out of date.'
+  : 'Either a live PSA 9 price or recent raw price changes, but not both.';
+function sparkline(h) {
+  if (!h || h.length < 2) return '<span style="color:var(--text-3);font-size:10px">—</span>';
+  const w = 64, ht = 20, min = Math.min(...h), max = Math.max(...h), range = max - min || 1;
+  const pts = h.map((v, i) => `${(i / (h.length - 1) * w).toFixed(1)},${(ht - 2 - ((v - min) / range) * (ht - 4)).toFixed(1)}`).join(' ');
+  const up = h[h.length - 1] >= h[0];
+  return `<svg width="${w}" height="${ht}" style="display:block"><polyline points="${pts}" fill="none" stroke="${up ? 'var(--up)' : 'var(--dn)'}" stroke-width="1.5"/></svg>`;
+}
+const setTrackerHref = c => `${SET_TRACKER}?game=${encodeURIComponent(GAME_SLUGS[c.game] || '')}&set=${encodeURIComponent(c.setId)}`;
 
-function updateChipCounts() {
-  const base = DATA.filter(c => c.raw >= minPrice && (maxPrice == null || c.raw <= maxPrice));
-  document.getElementById('cHolds').textContent  = base.filter(c=>c.tomeScore>=75).length;
-  document.getElementById('cCracks').textContent = base.filter(c=>c.crackEval!=null && c.crackEval>0).length;
-  document.getElementById('cGrades').textContent = base.filter(c=>c.signal==='Grade Raw').length;
-  document.getElementById('cMovers').textContent = base.filter(c=>c.mom!=null && Math.abs(c.mom)>=0.20).length;
-  document.getElementById('cWatch').textContent = WATCHLIST.size;
+// ═══ VIEWS: one question each. None of them rank cards by gain. ═══════════════════
+const VIEWS = {
+  prices:   { q: '<strong>What does a card cost today?</strong> Every tracked card priced $10 and up, highest raw price first. Search above for a specific card.', filter: null, sort: ['raw', -1] },
+  graded:   { q: '<strong>How do graded copies compare with raw?</strong> Only cards with a live PSA 9 price. Slab premium is the PSA 9 price divided by the raw price.', filter: c => c.p9Live, sort: ['raw', -1] },
+  trading:  { q: '<strong>Which cards are actually trading?</strong> Cards whose raw price changed 4 or more times in the last 30 days, most changes first. A card with few changes trades thinly, so its listed price can lag.', filter: c => c.chgCount30d >= ACTIVE_MIN, sort: ['chgCount30d', -1] },
+  movement: { q: '<strong>Where did prices move in the last 30 days?</strong> How many cards rose, held or fell, by game, price range and set, with the cards that moved most in either direction below. Cards with no price change in 30 days are left out.', filter: c => c.chgCount30d > 0 && c.mom != null, sort: ['absMom', -1] },
+  mine:     { q: '<strong>My Cards.</strong> Cards you starred. Open a card to set how big a price move gets called out the next time you visit.', filter: c => WATCHLIST.has(c.id), sort: ['raw', -1] },
+};
+let view = 'prices';
+let gameF = '', eraF = '', setF = '', actF = '', psaF = '', searchF = '', minPrice = null, maxPrice = null;
+let sortCol = 'raw', sortDir = -1;
+let pageSize = 25, currentPage = 1;
+let NOTICE = '';
+
+function setView(v) {
+  if (!VIEWS[v]) return;
+  view = v;
+  [sortCol, sortDir] = VIEWS[v].sort;
+  document.querySelectorAll('#chips .chip').forEach(ch => ch.classList.toggle('active', ch.dataset.view === v));
+  currentPage = 1;
+  markSortedHeader();
+  render();
 }
 
-function updateStats(rows) {
-  document.getElementById('sTot').textContent = rows.length;
-  const cracks = rows.filter(c=>c.crackEval!=null && c.crackEval>0);
-  const grades = rows.filter(c=>c.signal==='Grade Raw');
-  const holds = rows.filter(c=>c.tomeScore>=75);
-  document.getElementById('sCrack').textContent = cracks.length;
-  document.getElementById('sGrade').textContent = grades.length;
-  document.getElementById('sHold').textContent = holds.length;
-  const bc = cracks.slice().sort((a,b)=>b.crackEval-a.crackEval)[0];
-  const bg = rows.slice().sort((a,b)=>(b.gradeROI??-Infinity)-(a.gradeROI??-Infinity))[0];
-  document.getElementById('sBC').textContent = bc?f$(bc.crackEval):'—';
-  document.getElementById('sBCN').textContent = bc?bc.name:'';
-  document.getElementById('sBG').textContent = (bg&&bg.gradeROI!=null)?'+'+bg.gradeROI+'%':'—';
-  document.getElementById('sBGN').textContent = bg?bg.name:'';
-  document.getElementById('fcount').textContent = rows.length + ' cards';
+function baseFilter(c) {
+  if (gameF && c.game !== gameF) return false;
+  if (eraF && c.era !== eraF) return false;
+  if (setF && c.setId !== setF) return false;
+  if (actF && c.activity !== actF) return false;
+  if (psaF === 'live' && !c.p9Live) return false;
+  if (minPrice != null && c.raw < minPrice) return false;
+  if (maxPrice != null && c.raw > maxPrice) return false;
+  if (searchF) {
+    const terms = searchF.toLowerCase().split(/\s+/).filter(Boolean);
+    const hay = (c.name + ' ' + c.set + ' ' + c.num + ' ' + normNum(c.num) + ' ' + c.rarity).toLowerCase();
+    if (!terms.every(t => hay.includes(t))) return false;
+  }
+  return true;
+}
+function getFiltered() {
+  const vf = VIEWS[view].filter;
+  return DATA.filter(c => baseFilter(c) && (!vf || vf(c)));
+}
+const SORT_STR = { name: 1, set: 1, game: 1 };
+function getSorted(a) {
+  return [...a].sort((x, y) => {
+    const xv = x[sortCol], yv = y[sortCol];
+    if (xv == null && yv == null) return 0;
+    if (xv == null) return 1;
+    if (yv == null) return -1;
+    if (SORT_STR[sortCol]) return String(xv).localeCompare(String(yv)) * sortDir;
+    return (xv - yv) * sortDir || (y.raw - x.raw);
+  });
 }
 
 function cardThumb(c) {
-  // Real TCGPlayer product photo when we have a tcgplayerId; emoji placeholder otherwise
-  // (sealed-listing edge case, or an id TCGPlayer has no image for). Hover shows a larger
-  // preview; clicking goes straight to the card's TCGPlayer affiliate search link.
   if (!c.img) return `<div class="ci">${c.e}</div>`;
-  return `<a class="ci-wrap" data-hover-src="${c.imgBig || c.img}" href="${tcgHref(c.name,c.game)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">
-    <img class="ci" src="${c.img}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ci',textContent:'${c.e}'}))">
+  return `<a class="ci-wrap" data-hover-src="${esc(c.imgBig || c.img)}" href="${esc(tcgHref(c))}" target="_blank" rel="sponsored noopener" onclick="event.stopPropagation()">
+    <img class="ci" src="${esc(c.img)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ci',textContent:'${c.e}'}))">
   </a>`;
+}
+
+// ── Freshness and data quality ─────────────────────────────────────────────────
+function accuracyOf(rows) {
+  const live = rows.filter(c => c.p9Live && c.p9 > 0 && c.estP9 > 0);
+  if (!live.length) return null;
+  const ok = live.filter(c => Math.abs(c.estP9 - c.p9) / c.p9 <= ACCURACY_BAND).length;
+  return { ok, n: live.length, pct: ok / live.length };
+}
+function renderFreshness() {
+  const host = document.getElementById('freshness');
+  const games = ['Pokemon', 'Lorcana', 'One Piece'];
+  const cards = games.map(g => {
+    const rows = DATA.filter(c => c.game === g);
+    if (!rows.length) return '';
+    const newest = Math.max(...rows.map(c => c.updatedAt || 0));
+    const rep = rows.filter(c => c.chgCount30d > 0).length;
+    return `<div class="fresh-card"><span class="fk">${gameLabel(g)}</span><strong>${rows.length.toLocaleString()}</strong> cards · prices as of <strong>${newest ? fDate(newest) : 'today'}</strong><br>${rep.toLocaleString()} (${Math.round(rep / rows.length * 100)}%) repriced in the last 30 days</div>`;
+  });
+  const live = DATA.filter(c => c.p9Live).length;
+  const acc = accuracyOf(DATA);
+  const snap = GRADED_SNAP.updatedAt ? fDate(Date.parse(GRADED_SNAP.updatedAt)) : null;
+  cards.push(`<div class="fresh-card"><span class="fk">Graded prices</span>${snap ? `PSA 7/8/9 checked <strong>${snap}</strong> (each card every 3 days)` : 'PSA 7/8/9 check pending'} · <strong>${live.toLocaleString()}</strong> cards with a live PSA 9 price${acc ? `<br>Our PSA 9 estimate was within 15% of the live price on <strong>${Math.round(acc.pct * 100)}%</strong> of them` : ''}</div>`);
+  host.innerHTML = cards.join('');
+}
+
+// ── Breadth (movement view) ────────────────────────────────────────────────────
+const MOVE_FLAT = 0.02;   // within ±2% over 30 days counts as unchanged
+const BANDS = [[10, 25, '$10 to $25'], [25, 100, '$25 to $100'], [100, 500, '$100 to $500'], [500, Infinity, '$500 and up']];
+function breadthRow(label, rows) {
+  const n = rows.length;
+  const up = rows.filter(c => c.mom > MOVE_FLAT).length, dn = rows.filter(c => c.mom < -MOVE_FLAT).length, fl = n - up - dn;
+  const moms = rows.map(c => c.mom).sort((a, b) => a - b);
+  const med = n ? (n % 2 ? moms[(n - 1) / 2] : (moms[n / 2 - 1] + moms[n / 2]) / 2) : null;
+  const pc = x => n ? (x / n * 100).toFixed(1) : 0;
+  return `<div class="brow" title="${n} cards: ${up} rose, ${fl} held within 2%, ${dn} fell. Median change ${fPct(med)}."><span class="bl">${esc(label)} <small>${n}</small></span><span class="bbar"><span class="r" style="width:${pc(up)}%"></span><span class="f" style="width:${pc(fl)}%"></span><span class="d" style="width:${pc(dn)}%"></span></span><span class="bm ${momCls(med)}">${fPct(med)}</span></div>`;
+}
+function breadthHtml(rows) {
+  if (!rows.length) return '';
+  const byGame = ['Pokemon', 'Lorcana', 'One Piece'].map(g => [gameLabel(g), rows.filter(c => c.game === g)]).filter(([, r]) => r.length);
+  const byBand = BANDS.map(([lo, hi, l]) => [l, rows.filter(c => c.raw >= lo && c.raw < hi)]).filter(([, r]) => r.length);
+  const sets = new Map();
+  rows.forEach(c => { if (!sets.has(c.setId)) sets.set(c.setId, { name: c.set, rows: [] }); sets.get(c.setId).rows.push(c); });
+  const bySet = [...sets.values()].filter(s => s.rows.length >= 8).sort((a, b) => b.rows.length - a.rows.length).slice(0, 8);
+  const block = (title, list) => `<div class="bcard"><h4>${title}</h4>${list.join('')}</div>`;
+  return `<div class="breadth">
+    ${block('By game', byGame.map(([l, r]) => breadthRow(l, r)))}
+    ${block('By raw price', byBand.map(([l, r]) => breadthRow(l, r)))}
+    ${bySet.length ? block('Sets with the most cards measured', bySet.map(s => breadthRow(s.name, s.rows))) : ''}
+  </div><div class="bnote" style="margin:-0.5rem 0 0.9rem">Green rose more than 2%, grey held within 2%, red fell more than 2% over 30 days. The number on the right is the median change. Sets are listed by how many cards were measured, not by how much they moved.</div>`;
+}
+
+function updateCounts() {
+  const base = DATA.filter(baseFilter);
+  document.getElementById('cPrices').textContent = base.length.toLocaleString();
+  document.getElementById('cGraded').textContent = base.filter(VIEWS.graded.filter).length.toLocaleString();
+  document.getElementById('cTrading').textContent = base.filter(VIEWS.trading.filter).length.toLocaleString();
+  document.getElementById('cMovement').textContent = base.filter(VIEWS.movement.filter).length.toLocaleString();
+  document.getElementById('cWatch').textContent = WATCHLIST.size;
+}
+function updateStats(rows) {
+  const n = rows.length;
+  document.getElementById('sTot').textContent = n.toLocaleString();
+  document.getElementById('sLive').textContent = rows.filter(c => c.p9Live).length.toLocaleString();
+  document.getElementById('sActive').textContent = rows.filter(c => c.activity === 'Active').length.toLocaleString();
+  document.getElementById('sRepriced').textContent = n ? Math.round(rows.filter(c => c.chgCount30d > 0).length / n * 100) + '%' : '—';
+  const acc = accuracyOf(rows);
+  document.getElementById('sAcc').textContent = acc ? Math.round(acc.pct * 100) + '%' : '—';
+  document.getElementById('sAccSub').textContent = acc ? `within 15% on ${acc.ok} of ${acc.n} live PSA 9s` : 'needs live PSA 9 prices';
+  document.getElementById('fcount').textContent = n.toLocaleString() + ' cards';
+}
+function renderViewExtra(rows) {
+  document.getElementById('viewQ').innerHTML = VIEWS[view].q;
+  const extra = document.getElementById('viewExtra');
+  let html = NOTICE ? `<div class="notice">${NOTICE}</div>` : '';
+  if (view === 'movement') html += breadthHtml(rows);
+  if (view === 'mine') {
+    const owned = ownedFromSetTracker().length;
+    html += `<div class="notice">${IMPORT_MSG ? esc(IMPORT_MSG) : owned
+      ? `You have ${owned} card${owned === 1 ? '' : 's'} ticked in the <a href="${SET_TRACKER}" target="_blank" rel="noopener">Set Tracker</a> in this browser. <button class="link" id="importSt">Add the ones tracked here to My Cards</button>`
+      : `Track what you own in the <a href="${SET_TRACKER}" target="_blank" rel="noopener">Set Tracker</a>, then add those cards here in one step.`}</div>`;
+  }
+  extra.innerHTML = html;
+  const b = document.getElementById('importSt'); if (b) b.onclick = importFromSetTracker;
+  const nb = extra.querySelector('[data-clear-notice]'); if (nb) nb.onclick = () => { NOTICE = ''; render(); };
 }
 
 function render() {
   const allRows = getSorted(getFiltered());
   updateStats(allRows);
-  updateChipCounts();
-
+  updateCounts();
+  renderViewExtra(allRows);
   const totalPages = pageSize === 'all' ? 1 : Math.max(1, Math.ceil(allRows.length / pageSize));
   if (currentPage > totalPages) currentPage = totalPages;
   if (currentPage < 1) currentPage = 1;
-
   const tbody = document.getElementById('tbody');
   if (!allRows.length) {
-    tbody.innerHTML = '<tr><td colspan="21" style="text-align:center;padding:2.5rem;color:var(--text-3);font-size:13px">No cards match your filters. Try lowering the minimum price or clearing filters.</td></tr>';
+    const msg = view === 'mine' && !WATCHLIST.size
+      ? 'No cards in My Cards yet. Star a card (☆) in any view to add it.'
+      : 'No cards match. Try clearing the search or filters.';
+    tbody.innerHTML = `<tr><td colspan="16" style="text-align:center;padding:2.5rem;color:var(--text-3);font-size:13px">${msg}</td></tr>`;
     updatePagebar(0, totalPages);
     return;
   }
-
   const startIdx = pageSize === 'all' ? 0 : (currentPage - 1) * pageSize;
   const rows = pageSize === 'all' ? allRows : allRows.slice(startIdx, startIdx + pageSize);
-
-  tbody.innerHTML = rows.map((c,i) => {
-    const s = SIG[c.signal];
+  tbody.innerHTML = rows.map((c, i) => {
     const starred = WATCHLIST.has(c.id);
-    return `<tr data-id="${c.id}" class="row-click">
-      <td class="rk">${startIdx+i+1}</td>
-      <td><button class="star-btn ${starred?'starred':''}" data-star="${c.id}" title="${starred?'Remove from':'Add to'} My Cards">${starred?'★':'☆'}</button></td>
-      <td><div class="cc">${cardThumb(c)}<div><div class="cn">${c.name}</div><div class="cs">${c.set}</div></div></div></td>
-      <td style="font-size:11px;color:var(--text-2)">${c.set}</td>
-      <td class="mono" style="color:var(--text-3)">${c.num}</td>
-      <td><span class="gt ${gameCls(c.game)}">${c.game}</span></td>
-      <td><span class="era-tag">${c.era}</span></td>
-      <td><span class="ts-wrap"><span class="ts-pill ${tsCls(c.tomeScore)}">${c.tomeScore.toFixed(1)}</span><span class="conf-dot conf-${c.confidence}" title="Data confidence: ${c.confidence} — ${confTip(c.confidence)}"></span></span></td>
-      <td><span class="sig ${s.c}">${s.i} ${c.signal}</span></td>
-      <td class="mono">${f$(c.raw)}</td>
+    return `<tr data-id="${esc(c.id)}" class="row-click">
+      <td class="rk">${startIdx + i + 1}</td>
+      <td><button class="star-btn ${starred ? 'starred' : ''}" data-star="${esc(c.id)}" title="${starred ? 'Remove from' : 'Add to'} My Cards">${starred ? '★' : '☆'}</button></td>
+      <td><div class="cc">${cardThumb(c)}<div><div class="cn">${esc(c.name)}<span class="conf-dot conf-${c.confidence}" title="Data confidence ${c.confidence}: ${esc(confTip(c.confidence))}"></span></div><div class="cs">${esc(c.set)} · #${esc(c.num)}</div></div></div></td>
+      <td><span class="gt ${gameCls(c.game)}">${gameLabel(c.game)}</span></td>
+      <td class="mono" style="font-weight:600">${f$(c.raw)}</td>
       <td class="mono">${gCell(c.p7, c.p7Live, gradedTitle(c, 7), gStale(c, 7))}</td>
       <td class="mono">${gCell(c.p8, c.p8Live, gradedTitle(c, 8), gStale(c, 8))}</td>
       <td class="mono">${gCell(c.p9, c.p9Live, gradedTitle(c, 9), gStale(c, 9))}</td>
-      <td class="mono">${c.p10==null?'—':f$(c.p10)}</td>
-      <td>${c.dispCrack==null?'—':`<div class="pc"><span class="pa ${pCls(c.dispCrack)}">${f$(c.dispCrack)}</span><span class="pl">vs PSA ${c.dispFrom} slab</span></div>`}</td>
-      <td>${c.gradeProfitFloor==null?'—':`<div class="pc"><span class="pa ${pCls(c.gradeProfitTypical)}">${f$(c.gradeProfitFloor)} to ${f$(c.gradeProfit)}</span><span class="pl">PSA 8→10 · typical ${f$(c.gradeProfitTypical)}</span></div>`}</td>
-      <td class="mono ${c.gradeROI>0?'up':c.gradeROI<0?'dn':'fl'}">${c.gradeROI==null?'—':(c.gradeROI>0?'+':'')+c.gradeROI+'%'}</td>
+      <td class="mono" style="color:var(--text-3)" title="Era-based estimate">~${f$(c.p10)}</td>
+      <td class="prem" title="${c.premium == null ? 'No live PSA 9 price for this card' : 'PSA 9 ' + f$(c.p9) + ' ÷ raw ' + f$(c.raw)}">${fPrem(c.premium)}</td>
+      <td class="tier-txt" title="${esc(c.tier.name)}: $${c.tier.fee.toLocaleString()} per card, declared value ${fmtCap(c.tier.cap)}">${esc(c.tier.name)} $${c.tier.fee.toLocaleString()}</td>
       <td class="mono ${momCls(c.mom)}">${fPct(c.mom)}</td>
-      <td class="mono" style="color:var(--text-3)">${c.chgCount30d}</td>
+      <td><span class="act act-${c.activity}" title="${c.chgCount30d} price change${c.chgCount30d === 1 ? '' : 's'} in 30 days">${c.activity === 'None' ? 'No change' : c.activity} · ${c.chgCount30d}</span></td>
+      <td class="mono ${c.repriced > 30 ? 'rp-old' : ''}" style="font-size:10.5px">${esc(c.lastChange)}</td>
       <td>${sparkline(c.h7)}</td>
-      <td><a class="tcg-link" href="${tcgHref(c.name,c.game)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Buy Raw ↗</a></td>
+      <td><a class="tcg-link" href="${esc(tcgHref(c))}" target="_blank" rel="sponsored noopener" onclick="event.stopPropagation()">View ↗</a></td>
     </tr>`;
   }).join('');
-
   updatePagebar(allRows.length, totalPages);
 }
-
 function updatePagebar(total, totalPages) {
-  const info = document.getElementById('pgInfo');
-  info.textContent = total ? `Page ${currentPage} of ${totalPages} · ${total.toLocaleString()} cards` : 'No results';
-  const atFirst = currentPage <= 1, atLast = currentPage >= totalPages;
-  document.getElementById('pgFirst').disabled = atFirst;
-  document.getElementById('pgPrev').disabled = atFirst;
-  document.getElementById('pgNext').disabled = atLast;
-  document.getElementById('pgLast').disabled = atLast;
+  document.getElementById('pgInfo').textContent = total ? `Page ${currentPage} of ${totalPages} · ${total.toLocaleString()} cards` : 'No results';
+  document.getElementById('pgFirst').disabled = document.getElementById('pgPrev').disabled = currentPage <= 1;
+  document.getElementById('pgNext').disabled = document.getElementById('pgLast').disabled = currentPage >= totalPages;
 }
-
 function goToPage(p) {
   currentPage = p;
   render();
-  document.querySelector('.tbl-outer').scrollIntoView({behavior:'smooth', block:'start'});
+  document.querySelector('.tbl-outer').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
-document.getElementById('pgFirst').addEventListener('click', () => goToPage(1));
-document.getElementById('pgPrev').addEventListener('click', () => goToPage(currentPage - 1));
-document.getElementById('pgNext').addEventListener('click', () => goToPage(currentPage + 1));
-document.getElementById('pgLast').addEventListener('click', () => goToPage(Number.MAX_SAFE_INTEGER)); // clamped inside render()
-
-document.querySelectorAll('#pageSizeSeg .sb').forEach(b => {
-  b.addEventListener('click', () => {
-    document.querySelectorAll('#pageSizeSeg .sb').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    pageSize = b.dataset.v === 'all' ? 'all' : parseInt(b.dataset.v);
-    currentPage = 1;
-    render();
-  });
-});
-
 function markSortedHeader() {
-  document.querySelectorAll('thead th').forEach(t=>{
-    t.classList.remove('sorted');
-    const a=t.querySelector('.arr'); if(a) a.textContent='↕';
-  });
-  const th=document.querySelector(`thead th[data-col="${sortCol}"]`);
-  if(th){th.classList.add('sorted');th.querySelector('.arr').textContent=sortDir===-1?'↓':'↑';}
-}
-
-// ═══ EVENTS ════════════════════════════════════════════════════════════════════
-document.querySelectorAll('.chip').forEach(chip => {
-  chip.addEventListener('click', () => {
-    document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
-    chip.classList.add('active');
-    activePreset = chip.dataset.preset;
-    const p = PRESETS[activePreset];
-    sortCol = p.col; sortDir = p.dir; sigF = p.sig;
-    document.getElementById('sigFilter').value = '';
-    markSortedHeader();
-    currentPage = 1;
-    render();
-  });
-});
-
-function segHandler(segId, setter, onAfter) {
-  document.querySelectorAll(`#${segId} .sb`).forEach(b => {
-    b.addEventListener('click', () => {
-      document.querySelectorAll(`#${segId} .sb`).forEach(x=>x.classList.remove('active'));
-      b.classList.add('active');
-      setter(b.dataset.v);
-      if (onAfter) onAfter();
-      currentPage = 1;
-      render();
-    });
+  const col = sortCol === 'absMom' ? 'mom' : sortCol;
+  document.querySelectorAll('th[data-col]').forEach(th => {
+    const on = th.dataset.col === col;
+    th.classList.toggle('sorted', on);
+    const arr = th.querySelector('.arr');
+    if (arr) arr.textContent = on ? (sortCol === 'absMom' ? '⇅' : sortDir === -1 ? '↓' : '↑') : '↕';
   });
 }
-// Game/Era changes narrow which sets are even possible, so the Set dropdown is
-// rebuilt every time either one changes (see rebuildSetFilter above).
-segHandler('gameSeg', v=>gameF=v, rebuildSetFilter);
-segHandler('eraSeg',  v=>eraF=v, rebuildSetFilter);
-
-// Mobile dropdown twins of gameSeg/eraSeg (see .seg-mobile-only in the CSS — only one of
-// the button group or the dropdown is ever visible at a given width, but both drive the
-// same gameF/eraF state, so each one keeps the other's on-screen selection in sync too,
-// in case the viewport crosses the breakpoint mid-session (e.g. rotating a tablet).
-function wireMobileSelect(selectId, segId, setter) {
-  document.getElementById(selectId).addEventListener('change', e => {
-    setter(e.target.value);
-    document.querySelectorAll(`#${segId} .sb`).forEach(b => b.classList.toggle('active', b.dataset.v === e.target.value));
-    rebuildSetFilter();
-    currentPage = 1;
-    render();
-  });
+function rebuildSetFilter() {
+  const sel = document.getElementById('setFilter');
+  const sets = new Map();
+  DATA.forEach(c => { if (!gameF || c.game === gameF) sets.set(c.setId, { name: c.set, game: c.game }); });
+  const opts = [...sets.entries()].sort((a, b) => a[1].name.localeCompare(b[1].name));
+  if (setF && !sets.has(setF)) setF = '';
+  sel.innerHTML = '<option value="">All sets</option>' + opts.map(([id, s]) => `<option value="${esc(id)}"${id === setF ? ' selected' : ''}>${esc(s.name)}${gameF ? '' : ' (' + gameLabel(s.game) + ')'}</option>`).join('');
 }
-wireMobileSelect('gameSelect', 'gameSeg', v=>gameF=v);
-wireMobileSelect('eraSelect',  'eraSeg',  v=>eraF=v);
-function syncMobileSelects() {
-  document.getElementById('gameSelect').value = gameF;
-  document.getElementById('eraSelect').value = eraF;
-}
-document.querySelectorAll('#gameSeg .sb, #eraSeg .sb').forEach(b => b.addEventListener('click', syncMobileSelects));
-
-// Min/max price are free-text fields, not a fixed set of buttons — someone with a $100
-// budget shouldn't have to wade through 1,000+ pricier cards just because $100 wasn't one
-// of the four preset stops. Blank max = no ceiling. Blank/invalid min falls back to $25 —
-// not $0 — since that's the field's own placeholder default and today's catalog has no
-// cards below it anyway; typing a number only ever raises the floor from there.
-document.getElementById('minPriceInput').addEventListener('input', e=>{
-  const v = parseFloat(e.target.value);
-  minPrice = (e.target.value === '' || isNaN(v) || v < 0) ? 25 : v;
-  currentPage = 1;
-  render();
-});
-document.getElementById('maxPriceInput').addEventListener('input', e=>{
-  const v = parseFloat(e.target.value);
-  maxPrice = (e.target.value === '' || isNaN(v) || v < 0) ? null : v;
-  currentPage = 1;
-  render();
-});
-
-document.getElementById('setFilter').addEventListener('change', e=>{setF=e.target.value;currentPage=1;render();});
-document.getElementById('sigFilter').addEventListener('change', e=>{sigF=e.target.value;currentPage=1;render();});
-document.getElementById('search').addEventListener('input', e=>{searchF=e.target.value;currentPage=1;render();});
-
-document.getElementById('clearBtn').addEventListener('click', ()=>{
-  gameF='';eraF='';setF='';sigF='';searchF='';minPrice=25;maxPrice=null;
-  document.getElementById('search').value='';
-  document.getElementById('setFilter').value='';
-  document.getElementById('sigFilter').value='';
-  document.getElementById('minPriceInput').value='';
-  document.getElementById('maxPriceInput').value='';
-  ['gameSeg','eraSeg'].forEach(id=>document.querySelectorAll(`#${id} .sb`).forEach((b,i)=>b.classList.toggle('active',i===0)));
-  document.getElementById('gameSelect').value = '';
-  document.getElementById('eraSelect').value = '';
-  rebuildSetFilter();
-  currentPage = 1;
-  render();
-});
-
-document.querySelectorAll('#feeBtns .fee-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    document.querySelectorAll('#feeBtns .fee-btn').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    PSA_FEE_MODE = b.dataset.fee === 'auto' ? 'auto' : parseInt(b.dataset.fee);
-    DATA = CARDS.map(compute);
-    currentPage = 1;
-    render();
-  });
-});
-document.getElementById('saleSlider').addEventListener('input', e => {
-  SALE_RATE = parseInt(e.target.value)/100;
-  document.getElementById('saleLbl').textContent = e.target.value+'%';
-  DATA = CARDS.map(compute);
-  currentPage = 1;
-  render();
-});
-
-document.querySelectorAll('thead th[data-col]').forEach(th => {
-  th.addEventListener('click', () => {
-    const col = th.dataset.col;
-    sortDir = sortCol===col ? sortDir*-1 : (['name','set','num','game','era','signal'].includes(col)?1:-1);
-    sortCol = col;
-    markSortedHeader();
-    currentPage = 1;
-    render();
-  });
-});
-
-
-// Crack basis toggle
-document.querySelectorAll('#crackSeg .fee-btn').forEach(b => {
-  b.addEventListener('click', () => {
-    document.querySelectorAll('#crackSeg .fee-btn').forEach(x=>x.classList.remove('active'));
-    b.classList.add('active');
-    CRACK_BASIS = b.dataset.v;
-    DATA = CARDS.map(compute);
-    currentPage = 1;
-    render();
-  });
-});
-
-// ═══ DETAIL DRAWER ═════════════════════════════════════════════════════════════
-const HISTORY_URL = WORKER_URL + '/history';
 
 function rangeBand(c) {
   if (c.min90==null || c.max90==null) return '';
@@ -1725,96 +1431,256 @@ function bigChart(points, label) {
   <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-3);font-family:var(--mono)"><span>${f$(min)}</span><span>${f$(max)}</span></div>`;
 }
 
+
+// ═══ CARD DETAIL ═══════════════════════════════════════════════════════════════
+const HISTORY_URL = WORKER_URL + '/history';
+function cardUrl(id) { return location.origin + location.pathname + '?card=' + encodeURIComponent(id); }
+function setCardParam(id) {
+  try {
+    const p = new URLSearchParams(location.search);
+    ['card', 'set', 'num'].forEach(k => p.delete(k));
+    if (id) p.set('card', id);
+    history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p.toString() : '') + location.hash);
+  } catch (e) {}
+}
 async function openDrawer(id) {
-  const c = DATA.find(x=>x.id===id);
+  const c = DATA.find(x => x.id === id);
   if (!c) return;
   const d = document.getElementById('drawer');
   const o = document.getElementById('drawerOverlay');
   const starred = WATCHLIST.has(c.id);
-  // Standard four tiers, plus — if this card's own value pushes it into a Premium tier —
-  // that specific tier too, so a $20k chase card isn't stuck comparing against tiers it
-  // couldn't actually be submitted under.
-  const cardTier = feeForCard(c);
-  const tiersToShow = FEE_TIERS.slice(0, 4);
-  if (!tiersToShow.includes(cardTier)) tiersToShow.push(cardTier);
-  const feeRows = tiersToShow.map(t => {
-    const gp = c.p10==null?null:parseFloat(((c.p10*SALE_RATE)-c.raw-t.fee).toFixed(2));
-    const isApplied = PSA_FEE_MODE === 'auto' && t === cardTier;
-    return `<tr style="${isApplied?'background:rgba(212,175,55,0.12)':''}"><td style="padding:4px 8px;font-size:11px;color:var(--text-2)">${t.name} $${t.fee}${isApplied?' <span style="color:var(--green)">(auto)</span>':''}</td><td style="padding:4px 8px;font-family:var(--mono);font-size:11px;text-align:right" class="${gp>0?'up':'dn'}">${gp==null?'—':f$(gp)}</td></tr>`;
-  }).join('');
+  const lvl = watchLevel(c.id);
+  setCardParam(c.id);
   d.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
       <div>
-        <div style="font-size:17px;font-weight:700;line-height:1.25">${c.name}</div>
-        <div style="font-size:12px;color:var(--text-3);margin-top:2px">${c.set} · #${c.num} · <span class="era-tag">${c.era}</span></div>
+        <div style="font-size:17px;font-weight:700;line-height:1.25">${esc(c.name)}</div>
+        <div style="font-size:12px;color:var(--text-3);margin-top:2px">${esc(c.set)} · #${esc(c.num)} · ${gameLabel(c.game)} · <span class="era-tag">${c.era}</span>${c.rarity ? ' · ' + esc(c.rarity) : ''}</div>
       </div>
       <button id="drawerClose" style="background:none;border:none;font-size:20px;color:var(--text-3);cursor:pointer;line-height:1">×</button>
     </div>
-    <div style="display:flex;gap:10px;align-items:center;margin-top:12px;">
+    <div style="display:flex;gap:10px;align-items:center;margin-top:12px;flex-wrap:wrap">
       <div style="font-size:24px;font-weight:700;font-family:var(--mono)">${f$(c.raw)}</div>
       <span class="mono ${momCls(c.mom)}" style="font-size:13px">${fPct(c.mom)} 30d</span>
-      <button id="drawerStar" style="margin-left:auto;background:none;border:0.5px solid var(--border-str);border-radius:6px;padding:5px 10px;cursor:pointer;font-size:12px;color:${starred?'var(--gold)':'var(--text-2)'}">${starred?'★ Watching':'☆ Watch'}</button>
+      <span style="margin-left:auto;display:flex;gap:6px">
+        <button class="drw-btn" id="drawerCopy" title="Copy a link to this card">Copy link</button>
+        <button class="drw-btn" id="drawerStar" style="color:${starred ? 'var(--gold)' : 'var(--text-2)'}">${starred ? '★ In My Cards' : '☆ Add to My Cards'}</button>
+      </span>
     </div>
-    <div id="drawerChart">${bigChart(c.h7, '7-Day Trend')}</div>
+    <div class="drw-line" style="margin-top:6px">Raw price last changed <strong>${esc(c.lastChange)}</strong> · ${c.chgCount30d} price change${c.chgCount30d === 1 ? '' : 's'} in 30 days (<span class="act act-${c.activity}">${c.activity === 'None' ? 'No change' : c.activity}</span>)${c.updatedAt ? ' · prices as of ' + fDate(c.updatedAt) : ''}</div>
+    ${starred ? `<div class="drw-line" style="margin-top:6px">Call out a raw price move of
+      <select id="drawerWatch" style="height:26px;padding:2px 6px;font-size:11.5px">${WATCH_LEVELS.map(v => `<option value="${v}"${v === lvl ? ' selected' : ''}>${v ? Math.round(v * 100) + '% or more' : 'Off'}</option>`).join('')}</select>
+      the next time you visit.</div>` : ''}
+    <div id="drawerChart">${bigChart(c.h7, '7-day raw price')}</div>
     ${rangeBand(c)}
-    ${c.p10!=null?`
-    <div style="margin:16px 0 4px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-3)">Graded (PSA 7/8/9 live where available, ~ = estimate · PSA 10 est.)</div>
+    <div class="drw-sec">Raw vs graded</div>
     <div style="display:flex;gap:8px;font-family:var(--mono);font-size:12px;">
       <div style="flex:1;background:var(--surface2);border-radius:6px;padding:8px;text-align:center"><div style="font-size:9px;color:var(--text-3)">PSA 7</div>${gCell(c.p7, c.p7Live, gradedTitle(c, 7), gStale(c, 7))}</div>
       <div style="flex:1;background:var(--surface2);border-radius:6px;padding:8px;text-align:center"><div style="font-size:9px;color:var(--text-3)">PSA 8</div>${gCell(c.p8, c.p8Live, gradedTitle(c, 8), gStale(c, 8))}</div>
       <div style="flex:1;background:var(--surface2);border-radius:6px;padding:8px;text-align:center"><div style="font-size:9px;color:var(--text-3)">PSA 9</div>${gCell(c.p9, c.p9Live, gradedTitle(c, 9), gStale(c, 9))}</div>
-      <div style="flex:1;background:var(--surface2);border-radius:6px;padding:8px;text-align:center"><div style="font-size:9px;color:var(--text-3)">PSA 10</div>${f$(c.p10)}</div>
+      <div style="flex:1;background:var(--surface2);border-radius:6px;padding:8px;text-align:center"><div style="font-size:9px;color:var(--text-3)">PSA 10</div>~${f$(c.p10)}</div>
     </div>
-    <div class="graded-age">${gradedAgeLine(c)}</div>
-    <div style="margin:14px 0 4px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-3)">Crack &amp; Flip</div>
-    <div style="display:flex;gap:8px;font-size:12px;">
-      <div style="flex:1;background:var(--surface2);border-radius:6px;padding:8px;"><div style="font-size:9px;color:var(--text-3)">via PSA 7</div><span class="mono ${pCls(c.crackP7)}">${f$(c.crackP7)}</span></div>
-      <div style="flex:1;background:var(--surface2);border-radius:6px;padding:8px;"><div style="font-size:9px;color:var(--text-3)">via PSA 8</div><span class="mono ${pCls(c.crackP8)}">${f$(c.crackP8)}</span></div>
-      <div style="flex:1;background:var(--surface2);border-radius:6px;padding:8px;"><div style="font-size:9px;color:var(--text-3)">via PSA 9</div><span class="mono ${pCls(c.crackP9)}">${f$(c.crackP9)}</span></div>
+    <div class="graded-age">${gradedAgeLine(c)} "~" marks an era-based estimate.</div>
+    <div class="drw-line" style="margin-top:8px">
+      Slab premium: <strong>${c.premium == null ? 'no live PSA 9 price' : fPrem(c.premium) + ' (PSA 9 ÷ raw)'}</strong><br>
+      PSA service level at this value: <strong>${esc(c.tier.name)}</strong>, $${c.tier.fee.toLocaleString()} per card, declared value ${fmtCap(c.tier.cap)}<br>
+      Data confidence: <span class="conf-dot conf-${c.confidence}" style="margin:0 4px 0 0"></span><strong>${c.confidence}</strong>. ${esc(confTip(c.confidence))}
     </div>
-    <div style="margin:14px 0 4px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-3)">Max Grade Profit by Fee Tier (PSA 10 ceiling)</div>
-    <table style="width:100%;table-layout:fixed;border-collapse:collapse;background:var(--surface2);border-radius:6px;overflow:hidden">${feeRows}</table>
-    <div style="margin-top:6px;font-size:10px;color:var(--text-3)">Typical outcome (PSA 9, current fee): <strong class="${pCls(c.gradeProfitTypical)}" style="font-family:var(--mono)">${f$(c.gradeProfitTypical)}</strong> · Floor (PSA 8): <strong class="${pCls(c.gradeProfitFloor)}" style="font-family:var(--mono)">${f$(c.gradeProfitFloor)}</strong></div>`:''}
-    <div style="margin:14px 0 4px;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.5px;color:var(--text-3)">Data</div>
-    <div style="font-size:11px;color:var(--text-2);line-height:1.8">
-      Tome Score: <strong>${c.tomeScore!=null?c.tomeScore.toFixed(1):'—'}</strong> · Signal: <strong>${c.signal??'—'}</strong><br>
-      Data confidence: <strong><span class="conf-dot conf-${c.confidence}" style="margin-right:4px"></span>${c.confidence}</strong> — ${confTip(c.confidence)}<br>
-      30d price updates: ${c.chgCount30d??'—'}
+    <div class="drw-links">
+      <a class="tcg-link" href="${esc(setTrackerHref(c))}" target="_blank" rel="noopener">${esc(c.set)} checklist ↗</a>
+      <a class="tcg-link" href="${esc(tcgHref(c))}" target="_blank" rel="sponsored noopener">View on TCGplayer ↗</a>
     </div>
-    <a class="tcg-link" style="margin-top:16px;justify-content:center;display:flex;padding:9px" href="${tcgHref(c.name,c.game)}" target="_blank" rel="noopener">Buy on TCGPlayer ↗</a>
+    <div style="font-size:10px;color:var(--text-3);margin-top:10px;line-height:1.5">Listed prices, not sale prices. A card's real condition decides what it's worth. Price reference only, not a recommendation.</div>
   `;
-  d.style.display='block'; o.style.display='block';
+  d.style.display = 'block'; o.style.display = 'block';
   document.getElementById('drawerClose').onclick = closeDrawer;
   document.getElementById('drawerStar').onclick = () => { toggleWatch(c.id); openDrawer(c.id); };
+  document.getElementById('drawerCopy').onclick = async (e) => {
+    const btn = e.currentTarget;
+    try { await navigator.clipboard.writeText(cardUrl(c.id)); btn.textContent = 'Copied'; }
+    catch (err) { window.prompt('Copy this link:', cardUrl(c.id)); }
+    setTimeout(() => { btn.textContent = 'Copy link'; }, 1500);
+  };
+  const ws = document.getElementById('drawerWatch');
+  if (ws) ws.onchange = () => setWatchLevel(c.id, parseFloat(ws.value));
   o.onclick = closeDrawer;
-  // Progressive: swap in true daily history once snapshots accumulate
   try {
-    const res = await proxyFetch(`${HISTORY_URL}?game=${encodeURIComponent(GAME_SLUGS[c.game]||c.game)}&id=${encodeURIComponent(c.id)}`);
+    const res = await proxyFetch(`${HISTORY_URL}?game=${encodeURIComponent(GAME_SLUGS[c.game] || c.game)}&id=${encodeURIComponent(c.id)}`);
     if (res.ok) {
       const hist = await res.json();
-      if (hist.prices && hist.prices.length > (c.h7?.length||0)) {
+      if (hist.prices && hist.prices.length > (c.h7?.length || 0)) {
         const el = document.getElementById('drawerChart');
-        if (el) el.innerHTML = bigChart(hist.prices.map(p=>p.price), `${hist.prices.length}-Day Trend`);
+        if (el) el.innerHTML = bigChart(hist.prices.map(p => p.price), `${hist.prices.length}-day raw price`);
       }
     }
-  } catch(e) { /* history not yet available — 7d sparkline stands */ }
+  } catch (e) { /* daily history not available yet; the 7-day line stands */ }
 }
-function closeDrawer(){ document.getElementById('drawer').style.display='none'; document.getElementById('drawerOverlay').style.display='none'; }
+function closeDrawer() {
+  document.getElementById('drawer').style.display = 'none';
+  document.getElementById('drawerOverlay').style.display = 'none';
+  setCardParam(null);
+}
 
-// ═══ EVENT DELEGATION: stars + row clicks ══════════════════════════════════════
+// ═══ DEEP LINKS ════════════════════════════════════════════════════════════════
+// ?card=<JustTCG id> opens a card; ?set=<JustTCG set id>&num=<number> opens a card from
+// the Set Tracker; ?q= searches; ?game= (name or slug) and ?view= set the view.
+function applyDeepLink() {
+  let p;
+  try { p = new URLSearchParams(location.search); } catch (e) { return; }
+  const v = p.get('view'); if (v && VIEWS[v]) { view = v; [sortCol, sortDir] = VIEWS[v].sort; document.querySelectorAll('#chips .chip').forEach(ch => ch.classList.toggle('active', ch.dataset.view === v)); }
+  const g = p.get('game');
+  if (g) {
+    const name = Object.keys(GAME_SLUGS).find(k => k.toLowerCase() === g.toLowerCase() || GAME_SLUGS[k] === g.toLowerCase());
+    if (name) setGameFilter(name);
+  }
+  const q = (p.get('q') || '').trim();
+  if (q) { searchF = q; document.getElementById('search').value = q; }
+  const card = p.get('card'), set = p.get('set'), num = p.get('num');
+  if (card) {
+    if (DATA.some(c => c.id === card)) openDrawer(card);
+    else NOTICE = 'That card isn\'t in today\'s list. Raw &amp; Graded tracks cards priced $10 and up, so it may have dropped below that.';
+  } else if (set) {
+    const inSet = DATA.filter(c => c.setId === set);
+    if (num) {
+      const hit = inSet.find(c => normNum(c.num) === normNum(num));
+      if (hit) openDrawer(hit.id);
+      else NOTICE = `Card #${esc(num)} isn't tracked here. Raw &amp; Graded covers cards priced $10 and up${inSet.length ? `, so the ${inSet.length} tracked card${inSet.length === 1 ? '' : 's'} from ${esc(inSet[0].set)} are shown instead` : ''}.`;
+    }
+    if (inSet.length && !(num && inSet.some(c => normNum(c.num) === normNum(num)))) {
+      setF = set; rebuildSetFilter();
+    } else if (!inSet.length && !num) {
+      NOTICE = 'No cards from that set are priced $10 or more right now.';
+    }
+  }
+  markSortedHeader();
+  render();
+}
+
+// ═══ FREE PREVIEW (locked view) ════════════════════════════════════════════════
+// Public data only: /market is the same cross-game breadth that powers Market Health's
+// free view; /teaser (if the worker has it) gives one example card. No card list leaks.
+let TEASER_DONE = false;
+async function renderTeaser() {
+  if (TEASER_DONE) return;
+  TEASER_DONE = true;
+  const host = document.getElementById('teaser');
+  if (!host) return;
+  try {
+    const res = await fetch(`${WORKER_URL}/market`);
+    if (!res.ok) throw new Error('market ' + res.status);
+    const m = await res.json();
+    const order = ['pokemon', 'disney-lorcana', 'one-piece-card-game'];
+    const rows = order.map(k => m.games && m.games[k]).filter(g => g && g.latest).map(g =>
+      `<tr><td>${esc(g.label)}</td><td class="num">${Number(g.tracked || 0).toLocaleString()}</td><td class="num">${g.latest.rising_pct != null ? Number(g.latest.rising_pct).toFixed(1) + '%' : '—'}</td><td class="num">${g.latest.median_change_pct != null ? (g.latest.median_change_pct > 0 ? '+' : '') + Number(g.latest.median_change_pct).toFixed(1) + '%' : '—'}</td></tr>`).join('');
+    if (!rows) throw new Error('no games');
+    const asOf = m.as_of ? new Date(m.as_of + 'T12:00:00Z').toLocaleDateString(undefined, { month: 'short', day: 'numeric', timeZone: 'UTC' }) : '';
+    host.innerHTML = `<h4>Free preview: how prices moved this week${asOf ? ' (as of ' + asOf + ')' : ''}</h4>
+      <table><thead><tr><th>Game</th><th>Cards tracked</th><th>Share rising (7 days)</th><th>Median change</th></tr></thead><tbody>${rows}</tbody></table>
+      <div id="teaserCard"></div>
+      <div class="tz-note">Cards priced $10 and up. Vault members see every card's raw price next to its PSA 7, 8 and 9 prices, when each price last changed, and how actively it trades. <a href="tome-score-methodology.html">How it works</a></div>`;
+  } catch (e) {
+    host.innerHTML = '';
+  }
+  try {
+    const r = await fetch(`${WORKER_URL}/teaser`);
+    if (!r.ok) return;
+    const t = await r.json();
+    const c = t && t.card;
+    if (!c || !c.name || !(c.raw > 0) || !(c.p9 > 0)) return;
+    const el = document.getElementById('teaserCard');
+    if (el) el.innerHTML = `<p style="font-size:12.5px;margin:8px 0 4px">Example card: <strong>${esc(c.name)}</strong>${c.set_name ? ' (' + esc(c.set_name) + ')' : ''}: raw ${f$(c.raw)}, PSA 9 ${f$(c.p9)}, a slab premium of ${(c.p9 / c.raw).toFixed(1)}×${c.as_of ? ', prices as of ' + esc(c.as_of) : ''}.</p>`;
+  } catch (e) {}
+}
+
+// ═══ CSV EXPORT (everything the current view and filters show) ════════════════
+function exportCSV() {
+  const rows = getSorted(getFiltered());
+  const cols = [
+    ['Card', c => c.name], ['Set', c => c.set], ['Number', c => c.num], ['Game', c => c.game], ['Era', c => c.era],
+    ['Raw NM', c => c.raw.toFixed(2)],
+    ['PSA 7', c => c.p7?.toFixed(2)], ['PSA 7 source', c => c.p7Live ? 'live' : 'estimate'],
+    ['PSA 8', c => c.p8?.toFixed(2)], ['PSA 8 source', c => c.p8Live ? 'live' : 'estimate'],
+    ['PSA 9', c => c.p9?.toFixed(2)], ['PSA 9 source', c => c.p9Live ? 'live' : 'estimate'],
+    ['PSA 10 estimate', c => c.p10?.toFixed(2)],
+    ['Slab premium (PSA 9 / raw)', c => c.premium == null ? '' : c.premium.toFixed(2)],
+    ['PSA service level', c => c.tier.name + ' $' + c.tier.fee],
+    ['30d change %', c => c.mom == null ? '' : (c.mom * 100).toFixed(1)],
+    ['Price changes (30d)', c => c.chgCount30d], ['Activity', c => c.activity === 'None' ? 'No change' : c.activity],
+    ['Last price change', c => c.lastChange], ['Data confidence', c => c.confidence],
+    ['TCGplayer', c => tcgHref(c)],
+  ];
+  const q = v => { const s = v == null ? '' : String(v); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const csv = [cols.map(c => q(c[0])).join(',')].concat(rows.map(r => cols.map(c => q(c[1](r))).join(','))).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `raw-and-graded-${view}-${todayYmd()}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+// ═══ EVENTS ════════════════════════════════════════════════════════════════════
+document.querySelectorAll('#chips .chip[data-view]').forEach(ch => ch.addEventListener('click', () => { NOTICE = ''; IMPORT_MSG = ''; setView(ch.dataset.view); }));
+function setGameFilter(v) {
+  gameF = v;
+  document.querySelectorAll('#gameSeg .sb').forEach(b => b.classList.toggle('active', b.dataset.v === v));
+  document.getElementById('gameSelect').value = v;
+  rebuildSetFilter();
+}
+function setEraFilter(v) {
+  eraF = v;
+  document.querySelectorAll('#eraSeg .sb').forEach(b => b.classList.toggle('active', b.dataset.v === v));
+  document.getElementById('eraSelect').value = v;
+}
+document.querySelectorAll('#gameSeg .sb').forEach(b => b.addEventListener('click', () => { setGameFilter(b.dataset.v); currentPage = 1; render(); }));
+document.querySelectorAll('#eraSeg .sb').forEach(b => b.addEventListener('click', () => { setEraFilter(b.dataset.v); currentPage = 1; render(); }));
+document.getElementById('gameSelect').addEventListener('change', e => { setGameFilter(e.target.value); currentPage = 1; render(); });
+document.getElementById('eraSelect').addEventListener('change', e => { setEraFilter(e.target.value); currentPage = 1; render(); });
+const numOrNull = v => { const n = parseFloat(v); return Number.isFinite(n) && n >= 0 ? n : null; };
+document.getElementById('minPriceInput').addEventListener('input', e => { minPrice = numOrNull(e.target.value); currentPage = 1; render(); });
+document.getElementById('maxPriceInput').addEventListener('input', e => { maxPrice = numOrNull(e.target.value); currentPage = 1; render(); });
+document.getElementById('setFilter').addEventListener('change', e => { setF = e.target.value; currentPage = 1; render(); });
+document.getElementById('actFilter').addEventListener('change', e => { actF = e.target.value; currentPage = 1; render(); });
+document.getElementById('psaFilter').addEventListener('change', e => { psaF = e.target.value; currentPage = 1; render(); });
+let searchTimer = null;
+document.getElementById('search').addEventListener('input', e => {
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    searchF = e.target.value.trim(); currentPage = 1; render();
+    try { const p = new URLSearchParams(location.search); searchF ? p.set('q', searchF) : p.delete('q'); history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p.toString() : '')); } catch (err) {}
+  }, 150);
+});
+document.getElementById('clearBtn').addEventListener('click', () => {
+  setGameFilter(''); setEraFilter('');
+  setF = actF = psaF = searchF = ''; minPrice = maxPrice = null; NOTICE = ''; IMPORT_MSG = '';
+  ['search', 'minPriceInput', 'maxPriceInput'].forEach(id => document.getElementById(id).value = '');
+  ['setFilter', 'actFilter', 'psaFilter'].forEach(id => document.getElementById(id).value = '');
+  currentPage = 1; render();
+});
+document.getElementById('exportBtn').addEventListener('click', exportCSV);
+document.querySelectorAll('th[data-col]').forEach(th => th.addEventListener('click', () => {
+  const col = th.dataset.col;
+  if (sortCol === col || (sortCol === 'absMom' && col === 'mom')) sortDir = sortCol === 'absMom' ? -1 : -sortDir;
+  else sortDir = SORT_STR[col] || col === 'repriced' ? 1 : -1;
+  sortCol = col;
+  currentPage = 1; markSortedHeader(); render();
+}));
+document.querySelectorAll('#pageSizeSeg .sb').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#pageSizeSeg .sb').forEach(x => x.classList.toggle('active', x === b));
+  pageSize = b.dataset.v === 'all' ? 'all' : parseInt(b.dataset.v, 10);
+  currentPage = 1; render();
+}));
+document.getElementById('pgFirst').addEventListener('click', () => goToPage(1));
+document.getElementById('pgPrev').addEventListener('click', () => goToPage(currentPage - 1));
+document.getElementById('pgNext').addEventListener('click', () => goToPage(currentPage + 1));
+document.getElementById('pgLast').addEventListener('click', () => goToPage(Number.MAX_SAFE_INTEGER));
 document.getElementById('tbody').addEventListener('click', e => {
   const star = e.target.closest('.star-btn');
   if (star) { e.stopPropagation(); toggleWatch(star.dataset.star); return; }
   const row = e.target.closest('tr[data-id]');
   if (row) openDrawer(row.dataset.id);
 });
-
-document.getElementById('watchChip').addEventListener('click', () => {
-  watchOnly = !watchOnly;
-  document.getElementById('watchChip').classList.toggle('active', watchOnly);
-  currentPage = 1;
-  render();
-});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawer(); });
 
 // ═══ HOVER PREVIEW (fixed-position, viewport-clamped) ══════════════════════════
 // Positioned via JS rather than a pure-CSS absolute child, because the table's
@@ -1874,40 +1740,6 @@ document.querySelectorAll('.info-ic').forEach(ic => {
 
 // ═══ CSV EXPORT ════════════════════════════════════════════════════════════════
 // Exports whatever the current filters + sort produce — not just the current page — since
-// "give me everything I'm looking at" is the useful case, not "give me these 25 rows."
-function exportCSV() {
-  const rows = getSorted(getFiltered());
-  const cols = [
-    ['name','Card'], ['set','Set'], ['num','Card #'], ['game','Game'], ['era','Era'],
-    ['tomeScore','Tome Score'], ['confidence','Data Confidence'], ['signal','Signal'],
-    ['raw','Raw NM'], ['p7','PSA 7'], ['p8','PSA 8'], ['p9','PSA 9'], ['p10','PSA 10 Est'],
-    ['dispCrack','Crack Profit'], ['gradeProfitFloor','Grade Profit Floor'],
-    ['gradeProfitTypical','Grade Profit Typical'], ['gradeProfit','Grade Profit Ceiling'],
-    ['gradeROI','Max Grade ROI %'], ['mom','30d Chg %'], ['chgCount30d','Volume'],
-  ];
-  const esc = v => {
-    if (v == null) return '';
-    const s = typeof v === 'number' ? String(v) : String(v).replace(/"/g, '""');
-    return /[",\n]/.test(s) ? `"${s}"` : s;
-  };
-  const header = cols.map(c => c[1]).join(',');
-  const lines = rows.map(r => cols.map(([key]) => {
-    let v = r[key];
-    if (key === 'mom' && v != null) v = (v * 100).toFixed(1);
-    return esc(v);
-  }).join(','));
-  const csv = [header, ...lines].join('\n');
-  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = `tome-vault-${new Date().toISOString().slice(0,10)}.csv`;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-}
-document.getElementById('exportBtn').addEventListener('click', exportCSV);
 
 // ═══ REPORT AN ISSUE (top-right button → worker → Discord) ═════════════════════
 // The worker owns the actual Discord webhook (kept server-side, same pattern as the
@@ -1957,24 +1789,20 @@ rmSend.addEventListener('click', async () => {
   }
 });
 
-// First-visit onboarding tip — shown once per browser, dismissed permanently after.
-// Deliberately separate from the (permanent) beta note above: that one explains what the
-// data means, this one explains what to actually click first on a genuinely dense screen.
-if (!localStorage.getItem('tomeOnboardDismissed')) {
-  document.getElementById('onboardTip').style.display = 'block';
-}
+
+if (!localStorage.getItem('tomeOnboardDismissed')) document.getElementById('onboardTip').style.display = 'block';
 document.getElementById('onboardDismiss').addEventListener('click', () => {
   localStorage.setItem('tomeOnboardDismissed', '1');
   document.getElementById('onboardTip').style.display = 'none';
 });
 
 // ═══ INIT ══════════════════════════════════════════════════════════════════════
-document.getElementById('dateLabel').textContent = new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});
-
+document.getElementById('dateLabel').textContent = new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+document.getElementById('viewQ').innerHTML = VIEWS[view].q;
 document.getElementById('tbody').innerHTML =
-  '<tr><td colspan="21" style="text-align:center;padding:3rem;color:var(--text-3);font-size:13px">' +
+  '<tr><td colspan="16" style="text-align:center;padding:3rem;color:var(--text-3);font-size:13px">' +
   '<div style="width:26px;height:26px;border:2.5px solid var(--border-str);border-top-color:var(--green);border-radius:50%;animation:tspin 0.7s linear infinite;margin:0 auto 0.75rem"></div>' +
-  'Loading live pricing from JustTCG…</td></tr>' +
+  'Loading live prices from JustTCG…</td></tr>' +
   '<style>@keyframes tspin{to{transform:rotate(360deg)}}</style>';
 
 (async () => {
@@ -1982,53 +1810,40 @@ document.getElementById('tbody').innerHTML =
     const { cards, errors } = await loadLiveData();
     if (!cards.length) {
       document.getElementById('tbody').innerHTML =
-        '<tr><td colspan="21" style="text-align:center;padding:3rem;color:var(--text-3);font-size:13px">' +
-        'Could not load card data.' + (errors.length ? '<br><span style="font-size:11px">' + errors.join(' · ') + '</span>' : '') +
-        '<br><span style="font-size:11px">Check the worker URL and try refreshing.</span></td></tr>';
+        '<tr><td colspan="16" style="text-align:center;padding:3rem;color:var(--text-3);font-size:13px">' +
+        'Could not load card data.' + (errors.length ? '<br><span style="font-size:11px">' + esc(errors.join(' · ')) + '</span>' : '') +
+        '<br><span style="font-size:11px">Try refreshing in a minute.</span></td></tr>';
       if (!SUB_KEY && !SUB_ID) showLocked();
       return;
     }
     CARDS = cards;
-    DATA = CARDS.map(compute);
+    DATA = CARDS.map(enrich);
     rebuildSetFilter();
-    markSortedHeader();
-    render();
+    renderFreshness();
+    applyDeepLink();
     syncWatchlist();
     if (errors.length) {
       console.warn('Partial load:', errors);
       const note = document.createElement('div');
-      note.style.cssText = 'font-size:11px;color:var(--dn);padding:6px 10px;background:var(--surface);border:0.5px solid var(--border);border-left:3px solid var(--dn);border-radius:6px;margin:8px 0;';
-      note.textContent = 'Partial data load — some games failed to fetch: ' + errors.join(' · ');
+      note.className = 'notice';
+      note.style.borderLeftColor = 'var(--dn)';
+      note.textContent = 'Some prices did not load: ' + errors.join(' · ');
       document.querySelector('.pg-hd').after(note);
     }
-
-    // ── Real PSA 7/8/9 prices, from yesterday's daily snapshot ────────────────
-    // Estimates are already on screen (instant render above). This is one request
-    // for a pre-computed snapshot, not 1,400 live lookups — see applyGradedPriceSnapshot
-    // above for why that changed. Never blocks the initial view, never breaks it if
-    // there's no snapshot yet (page just stays estimate-only, same as before this
-    // feature existed).
-    applyGradedPriceSnapshot(CARDS).then((meta) => {
-      if (!meta) { GRADED_APPLIED = true; maybeShowChanges(); return; }   // no snapshot yet — diff against estimates
-      DATA = CARDS.map(compute);
+    // Live PSA 7/8/9 from the daily snapshot. Estimates are on screen first; this never
+    // blocks the first view.
+    applyGradedPriceSnapshot(CARDS).then(() => {
+      DATA = CARDS.map(enrich);
+      renderFreshness();
       render();
-      GRADED_APPLIED = true; maybeShowChanges();
-      const gradeNote = document.createElement('div');
-      gradeNote.style.cssText = 'font-size:11px;color:var(--text-3);padding:6px 10px;background:var(--surface);border:0.5px solid var(--border);border-left:3px solid var(--green);border-radius:6px;margin:8px 0;';
-      const asOf = meta.updatedAt ? new Date(meta.updatedAt).toLocaleString(undefined, {month:'short', day:'numeric', hour:'numeric', minute:'2-digit'}) : 'unknown time';
-      gradeNote.textContent = meta.liveCount > 0
-        ? `Real PSA 7/8/9 data as of ${asOf}: ${meta.liveCount} of ${meta.cardsChecked} cards checked have live pricing. The rest keep their era-calibrated estimate.`
-        : `Checked ${meta.cardsChecked} cards as of ${asOf} — no live PSA data found. Showing era-calibrated estimates for all cards.`;
-      document.querySelector('.pg-hd').after(gradeNote);
-      setTimeout(() => { gradeNote.style.opacity = '0'; gradeNote.style.transition = 'opacity 1s'; setTimeout(() => gradeNote.remove(), 1200); }, 8000);
-    }).catch((err) => {
-      console.warn('Graded-price snapshot fetch failed:', err);
-      GRADED_APPLIED = true; maybeShowChanges();
-    });
+      const open = new URLSearchParams(location.search).get('card');
+      if (open && document.getElementById('drawer').style.display === 'block') openDrawer(open);
+    }).catch(err => console.warn('Graded-price snapshot failed:', err))
+      .finally(() => { GRADED_APPLIED = true; maybeShowChanges(); });
   } catch (err) {
     document.getElementById('tbody').innerHTML =
-      '<tr><td colspan="21" style="text-align:center;padding:3rem;color:var(--text-3);font-size:13px">' +
-      'Failed to load data: ' + err.message + '</td></tr>';
+      '<tr><td colspan="16" style="text-align:center;padding:3rem;color:var(--text-3);font-size:13px">' +
+      'Failed to load data: ' + esc(err.message) + '</td></tr>';
   }
 })();
 </script>
@@ -2044,6 +1859,8 @@ document.getElementById('tbody').innerHTML =
   // Segment every event by dashboard and plan. The access key itself is never sent.
   var hasKey = ((typeof SUB_KEY !== 'undefined') && !!SUB_KEY) || ((typeof SUB_ID !== 'undefined') && !!SUB_ID);
   var authVia = (typeof SUB_ID !== 'undefined' && SUB_ID) ? 'subscription' : (hasKey ? 'key' : 'none');
-  posthog.register({ dashboard: 'tcg-arbitrage', tier: hasKey ? 'vault' : 'none', access: hasKey ? 'member' : 'locked', auth_via: authVia });
+  posthog.register({ dashboard: 'raw-and-graded', tier: hasKey ? 'vault' : 'none', access: hasKey ? 'member' : 'locked', auth_via: authVia });
 })();
 </script>
+</body>
+</html>
